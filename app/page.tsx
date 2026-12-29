@@ -10,13 +10,15 @@ import { homeGraph } from "./lib/structured-data";
 
 function excerpt(value: string) {
   const normalized = value.replace(/\s+/g, " ").trim();
-  return normalized.length > 300 ? `${normalized.slice(0, 297).trimEnd()}...` : normalized;
+  if (normalized.length <= 160) return normalized;
+  const boundary = normalized.lastIndexOf(" ", 157);
+  return `${normalized.slice(0, boundary > 100 ? boundary : 157).trimEnd()}...`;
 }
 
 export async function generateMetadata(): Promise<Metadata> {
   await connection();
   const content = await publicContent();
-  const title = `${content.home.hero.title} | ${SITE.name}`;
+  const title = `Apparel Sourcing in Bangladesh | ${SITE.name}`;
   const description = excerpt(content.home.overview.body);
 
   return {
@@ -26,14 +28,13 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: "/",
       types: {
         "text/plain": [
-          { url: "/llms.txt", title: "LLM summary" },
-          { url: "/llms-full.txt", title: "LLM full context" },
+          { url: "/llms.txt", title: "Company information" },
+          { url: "/llms-full.txt", title: "Services and capabilities" },
         ],
       },
     },
     openGraph: { url: "/", title, description },
     twitter: { title, description },
-    other: { "ai:summary": description },
   };
 }
 

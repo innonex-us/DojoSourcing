@@ -23,13 +23,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "Dojo Design & Sourcing — Apparel Design, Factory Manufacturing & Global Shipment",
+    default: "Apparel Sourcing in Bangladesh | Dojo Design & Sourcing",
     template: "%s | Dojo Design & Sourcing",
   },
   description: SITE.description,
   applicationName: SITE.name,
-  keywords: [...SITE.keywords],
   authors: [{ name: SITE.name, url: SITE_URL }],
   creator: SITE.name,
   publisher: SITE.name,
@@ -56,15 +54,13 @@ export const metadata: Metadata = {
     locale: SITE.locale,
     url: SITE_URL,
     siteName: SITE.name,
-    title:
-      "Dojo Design & Sourcing — End-to-End Apparel Design, Manufacturing & Global Shipment",
+    title: "Apparel Sourcing in Bangladesh | Dojo Design & Sourcing",
     description: SITE.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dojo Design & Sourcing — Apparel Design, Manufacturing & Shipment",
-    description:
-      "Complete end-to-end apparel solution for clothing brands: Design, Factory, Ready to Ship, Cargo Truck, Ocean Ship.",
+    title: "Apparel Sourcing in Bangladesh | Dojo Design & Sourcing",
+    description: SITE.description,
   },
   robots: {
     index: true,
@@ -77,10 +73,6 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  other: {
-    "ai-content": "human-authored",
-    "ai:summary": SITE.description,
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -91,7 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="alternate"
           type="text/plain"
           href="/llms.txt"
-          title="LLM guidance"
+          title="Company information"
         />
         <link rel="author" href="/humans.txt" />
       </head>

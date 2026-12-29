@@ -78,9 +78,9 @@ export const defaultContent: SiteContent = {
   })),
   home: {
     hero: {
-      title: "Your End-to-End Apparel Partner",
-      eyebrow: "DOJO DESIGN & SOURCING · BANGLADESH · GLOBAL APPAREL SOLUTION",
-      body: "DOJO turns your apparel brief into garment concepts, CAD flats, and production-ready tech packs with measurement specs, BOMs, and construction details. We develop prints, garment graphics, and branding artwork, create 3D samples to visualize silhouettes, fabrics, and colorways, and present your collection through line sheets and buyer-ready decks.",
+      title: "Apparel Design and Sourcing from Bangladesh",
+      eyebrow: "APPAREL DESIGN AND SOURCING FROM BANGLADESH",
+      body: "From the first sketch to a finished shipment, our Bangladesh-based team helps clothing brands develop apparel. We prepare tech packs, create 3D garment samples, coordinate factory production, check quality and arrange shipping.",
       poster: "/hero-poster.jpg",
       journeyButton: "Start The Journey",
       showcaseButton: "Product Showcase",
@@ -92,7 +92,7 @@ export const defaultContent: SiteContent = {
     },
     estimator: {
       title: "Estimate Your Production Run",
-      body: "Configure garment type, batch quantity, and freight mode to preview your end-to-end timeline from tech pack to warehouse arrival.",
+      body: "Choose a garment type, order quantity and shipping method to see an estimated timeline from tech pack to warehouse arrival.",
     },
     faq: { title: "What's holding your product back from where it should be?" },
     contact: {
@@ -101,10 +101,10 @@ export const defaultContent: SiteContent = {
       body: "Design · Factory · Truck · Global Freight",
       formTitle: "Let's Discuss.",
     },
-    footer: { body: "End-to-end apparel sourcing and global logistics for clothing brands — from 3D garment design and tech packs to factory production, cargo trucking, and ocean freight." },
+    footer: { body: "Apparel design, tech packs, factory production and shipping support for clothing brands working with suppliers in Bangladesh." },
     overview: {
-      title: SITE.name,
-      body: `${SITE.description} Based in ${SITE.foundingLocation}, we partner with clothing brands and retailers worldwide — uniting design, product development, sourcing, production follow-up, quality assurance, and factory-to-warehouse logistics under one accountable team.`,
+      title: "Apparel Development for Clothing Brands",
+      body: `${SITE.description} Our team is based in ${SITE.foundingLocation} and works with clothing brands and retailers worldwide. We coordinate product development, sourcing, production checks and delivery through one team.`,
     },
   },
   stages: stages.map((item) => ({
@@ -113,9 +113,9 @@ export const defaultContent: SiteContent = {
   services: [...DESIGN_SERVICES],
   faqs: faqs.map(({ title, body }) => ({ title, body })),
   showcase: {
-    title: "Garments, Factories & Global Freight.",
+    title: "Apparel Production Capabilities",
     eyebrow: "Product Showcase & Capabilities",
-    body: "Browse finished builds, filter by production stage, and explore our five integrated apparel capabilities from tech pack to port delivery.",
+    body: "Explore examples of apparel design, 3D sampling, factory production, quality checks and shipping. Use the filters to find work by production stage.",
     projectsTitle: "Selected Builds",
     expertiseTitle: "Areas of Expertise",
   },

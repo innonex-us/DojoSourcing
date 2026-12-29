@@ -2,7 +2,7 @@ type JsonLdProps = {
   data: Record<string, unknown> | Array<Record<string, unknown>>;
 };
 
-/** Server-rendered JSON-LD for search engines and AI answer engines. */
+/** Structured data for search engines. */
 export function JsonLd({ data }: JsonLdProps) {
   return (
     <script

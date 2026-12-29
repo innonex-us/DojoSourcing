@@ -1,15 +1,15 @@
 /* TEAM */
 Company: Dojo Design & Sourcing
 Contact: sourcing@dojosourcing.com
-Location: Bangladesh · Global apparel markets
+Location: Bangladesh, serving apparel brands worldwide
 
 /* SITE */
-Standards: HTML5, Schema.org JSON-LD, Open Graph, llms.txt
+Standards: HTML5, Schema.org JSON-LD, Open Graph
 Language: English
 Doctype: HTML5
 Components: Next.js App Router
 
-/* AI */
-Summary: /llms.txt
-Full context: /llms-full.txt
+/* COMPANY INFORMATION */
+Services: /llms.txt
+Details: /llms-full.txt
 Sitemap: /sitemap.xml

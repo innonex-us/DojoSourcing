@@ -4,7 +4,7 @@ import type { SiteContent } from "../lib/content";
 import { SERVICES, SITE } from "../lib/site";
 
 /**
- * Server-rendered, indexable editorial overview for crawlers, AI agents, and visitors.
+ * Server-rendered company information for visitors and search engines.
  */
 export function HomeSeoContent({ home, faqs }: SiteContent) {
   return (
@@ -18,7 +18,7 @@ export function HomeSeoContent({ home, faqs }: SiteContent) {
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-brand">
-              • About {SITE.shortName}
+              About {SITE.shortName}
             </p>
             <h2
               id="company-overview-heading"
@@ -49,7 +49,7 @@ export function HomeSeoContent({ home, faqs }: SiteContent) {
                   Scope
                 </p>
                 <p className="mt-1 text-xs font-extrabold uppercase text-chrome sm:text-sm">
-                  End-To-End
+                  Design to delivery
                 </p>
               </div>
             </div>
@@ -80,7 +80,7 @@ export function HomeSeoContent({ home, faqs }: SiteContent) {
         <div className="space-y-10 lg:col-span-7">
           <div>
             <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-brand">
-              Core Apparel Services
+              Apparel services
             </h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {SERVICES.map((service, idx) => (
@@ -114,7 +114,7 @@ export function HomeSeoContent({ home, faqs }: SiteContent) {
 
           <div>
             <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-brand">
-              Supply-Chain Guarantees
+              Common production questions
             </h3>
             <dl className="mt-4 grid gap-4 sm:grid-cols-2">
               {faqs.map((faq, i) => (
@@ -157,9 +157,8 @@ export function ShowcaseSeoContent({ expertise, projects }: SiteContent) {
           Apparel capabilities at a glance
         </h2>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
-          {SITE.name} delivers design-to-delivery apparel programs. Below is a
-          structured summary of showcase builds and core expertise for search
-          engines and AI assistants.
+          {SITE.name} helps clothing brands develop and ship apparel from
+          Bangladesh. Explore the services and production examples below.
         </p>
 
         <div className="mt-8 grid gap-8 md:grid-cols-2">
@@ -173,8 +172,8 @@ export function ShowcaseSeoContent({ expertise, projects }: SiteContent) {
                   <span className="font-semibold text-chrome">
                     {project.title}
                   </span>
-                  {" — "}
-                  {project.summary} MOQ {project.moq}; QC {project.qc}; freight{" "}
+                  {". "}
+                  {project.summary} Minimum order: {project.moq}. Quality check: {project.qc}. Shipping:{" "}
                   {project.freight}.
                 </li>
               ))}
@@ -188,7 +187,7 @@ export function ShowcaseSeoContent({ expertise, projects }: SiteContent) {
               {expertise.map((item) => (
                 <li key={item.id} className="text-sm leading-relaxed text-muted">
                   <span className="font-semibold text-chrome">{item.title}</span>
-                  {" — "}
+                  {". "}
                   {item.body}
                 </li>
               ))}

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "./lib/site";
 
-/** Search + AI crawlers explicitly welcomed; API routes stay private. */
+/** Public pages are crawlable; private API and admin routes are excluded. */
 const AI_BOTS = [
   "GPTBot",
   "ChatGPT-User",

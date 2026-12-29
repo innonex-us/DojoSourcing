@@ -4,9 +4,9 @@ export const SITE = {
   name: "Dojo Design & Sourcing",
   shortName: "Dojo",
   legalName: "Dojo Design & Sourcing",
-  tagline: "End-to-end apparel design, manufacturing & global shipment",
+  tagline: "Apparel design, sourcing and shipping from Bangladesh",
   description:
-    "Dojo Design & Sourcing is a Bangladesh-based complete end-to-end clothing brand partner — from 3D garment design and tech packs to vetted factory production, AQL quality control, cargo trucking, and ocean freight.",
+    "Dojo Design & Sourcing helps clothing brands source apparel in Bangladesh, from garment design and tech packs to factory production, quality checks and shipping.",
   locale: "en_US",
   language: "en",
   email: "sourcing@dojosourcing.com",
@@ -17,18 +17,6 @@ export const SITE = {
   sameAs: [] as string[],
   areaServed: ["Worldwide", "United States", "European Union", "United Kingdom", "APAC"],
   foundingLocation: "Bangladesh",
-  keywords: [
-    "Dojo Design & Sourcing",
-    "apparel sourcing Bangladesh",
-    "clothing brand manufacturing",
-    "garment tech pack design",
-    "3D virtual garment sampling",
-    "cut and sew factory",
-    "AQL 2.5 apparel inspection",
-    "global garment ocean freight",
-    "end-to-end apparel production",
-    "fashion brand sourcing partner",
-  ],
 } as const;
 
 export const SERVICES = [
@@ -74,15 +62,14 @@ export const NAV_ROUTES = [
   {
     path: "/",
     title: "Home",
-    description: SITE.description,
+    description: "Learn how Dojo supports clothing brands with garment design, tech packs, factory production, quality checks and shipping from Bangladesh.",
     changeFrequency: "weekly" as const,
     priority: 1,
   },
   {
     path: "/showcase",
-    title: "Product Showcase & Apparel Capabilities",
-    description:
-      "Explore Dojo Design & Sourcing garment builds, 3D tech packs, cut-and-sew production lines, AQL carton packaging, inland trucking, and global ocean freight capabilities.",
+    title: "Apparel Production Capabilities",
+    description: "See how Dojo supports apparel design, tech packs, factory production, quality checks and shipping for clothing brands.",
     changeFrequency: "weekly" as const,
     priority: 0.9,
   },

@@ -52,7 +52,7 @@ export const projects = [
     image: "/images/apparel-truck.jpg",
     meta: "Drayage · Port Run",
     category: "logistics",
-    moq: "1–40HC",
+    moq: "1 to 40HC",
     gsm: "GPS Sealed",
     qc: "Gate Verified",
     freight: "Factory → Port",
@@ -86,7 +86,7 @@ export const expertise = [
     label: "FACTORY PRODUCTION",
     title: "Factory Sourcing & Production",
     bullet: "Vetted mills, ethical lines, predictable output.",
-    body: "From fabric knitting and dyeing to cutting, sewing, and finishing — we manage vetted garment factories with transparent milestone tracking.",
+    body: "We manage each production stage with vetted garment factories, from fabric knitting and dyeing through cutting, sewing and finishing.",
   },
   {
     id: "packaging",
@@ -125,7 +125,7 @@ export const faqs = [
   {
     num: "03",
     title: "QUALITY CONSISTENCY",
-    body: "We enforce inline inspections and final AQL 2.5 audits before a single carton is sealed — ensuring your bulk run matches the approved gold sample.",
+    body: "We arrange inline and final AQL inspections before cartons are sealed, checking that bulk garments match the approved sample.",
   },
   {
     num: "04",

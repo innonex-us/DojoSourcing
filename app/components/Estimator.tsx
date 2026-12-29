@@ -93,7 +93,7 @@ export function Estimator({
   );
 
   function handleApply() {
-    const summary = `Run Estimate — ${metrics.garmentLabel} (${selectedColorway}), ${qty.toLocaleString()} pcs, ${metrics.freightLabel}. Estimated door-to-door: ~${metrics.total} days (${metrics.sampling}d sample + ${metrics.production}d factory + ${metrics.transit}d freight).`;
+    const summary = `Run estimate: ${metrics.garmentLabel} (${selectedColorway}), ${qty.toLocaleString()} pcs, ${metrics.freightLabel}. Estimated door-to-door: about ${metrics.total} days (${metrics.sampling} days for sampling, ${metrics.production} days for production and ${metrics.transit} days for shipping).`;
     onLockEstimate?.({
       summary,
       interests: [

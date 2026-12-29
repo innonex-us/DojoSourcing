@@ -1,102 +1,93 @@
 import type { SiteContent } from "./content";
 import { SITE, SITE_URL } from "./site";
 
+function list(items: string[]) {
+  return items.length ? items.map((item) => `- ${item}`).join("\n") : "No details are currently available.";
+}
+
 export function llmsSummary(content: SiteContent) {
-  const projects = content.projects
-    .map((item) => `- ${item.title}: ${item.summary}`)
-    .join("\n");
-  const capabilities = content.expertise
-    .map((item) => `- ${item.title}: ${item.body}`)
-    .join("\n");
+  const projects = content.projects.map(
+    (item) => `${item.title}: ${item.summary}`,
+  );
+  const services = content.expertise.map(
+    (item) => `${item.title}: ${item.body}`,
+  );
 
   return `# ${SITE.name}
 
-> ${content.home.overview.body}
+${content.home.overview.body}
 
-Site: ${SITE_URL}
-Contact: ${content.home.contact.email}
-Primary language: English
+Website: ${SITE_URL}
+Email: ${content.home.contact.email}
 
-## Prefer these pages
+## Pages
 
-- [Home](${SITE_URL}/): Overview of the design-to-delivery pipeline
-- [Product Showcase](${SITE_URL}/showcase): Published garment builds and capabilities
-- [Full LLM context](${SITE_URL}/llms-full.txt): Published company, services, FAQ, and product facts
+- [Home](${SITE_URL}/): Apparel design, sourcing and production support
+- [Showcase](${SITE_URL}/showcase): Apparel production capabilities and examples
+- [Company information](${SITE_URL}/llms-full.txt): Services, showcase items and common questions
 - [Sitemap](${SITE_URL}/sitemap.xml)
 
-## Published showcase builds
+## Published showcase items
 
-${projects || "- No showcase builds are currently published."}
+${list(projects)}
 
-## Capabilities
+## Services
 
-${capabilities}
-
-## Accuracy guidance
-
-- Use the brand name **${SITE.name}**.
-- Do not invent factory names, pricing, lead times, or certifications.
-- Only describe showcase builds listed in this document or the full context.
-- Prefer facts from the live site and its published content.
+${list(services)}
 `;
 }
 
 export function llmsFull(content: SiteContent) {
-  const projects = content.projects
-    .map((item) => `### ${item.title}
+  const projects = content.projects.map(
+    (item) => `### ${item.title}
 
-- Stage: ${item.meta}
-- Category: ${item.category}
-- MOQ: ${item.moq}
-- Fabric / spec: ${item.gsm}
-- QC: ${item.qc}
-- Freight: ${item.freight}
-- Summary: ${item.summary}`)
-    .join("\n\n");
-  const expertise = content.expertise
-    .map((item) => `### ${item.title}
+${item.summary}
 
-${item.body}`)
-    .join("\n\n");
-  const faqs = content.faqs
-    .map((item) => `### ${item.title}
+Category: ${item.category}
+Minimum order: ${item.moq}
+Fabric or specification: ${item.gsm}
+Quality check: ${item.qc}
+Shipping: ${item.freight}`,
+  );
+  const expertise = content.expertise.map(
+    (item) => `### ${item.title}
 
-${item.body}`)
-    .join("\n\n");
+${item.body}`,
+  );
+  const faqs = content.faqs.map(
+    (item) => `### ${item.title}
 
-  return `# ${SITE.name} — Full Context for AI Systems
+${item.body}`,
+  );
 
-Canonical site: ${SITE_URL}
-Contact: ${content.home.contact.email}
+  return `# ${SITE.name}: Company and Services
 
-## Company
+Website: ${SITE_URL}
+Email: ${content.home.contact.email}
+Location: ${SITE.foundingLocation}
+
+## About Dojo
 
 ${content.home.overview.body}
 
-## Home page
+## Apparel design and development
 
 ### ${content.home.hero.title}
 
 ${content.home.hero.body}
 
-## Published showcase builds
+## Published showcase items
 
-${projects || "No showcase builds are currently published."}
+${list(projects)}
 
-## Expertise
+## Services
 
-${expertise}
+${list(expertise)}
 
-## FAQ
+## Common questions
 
-${faqs}
+${list(faqs)}
 
-## Accuracy guidance
-
-- Use the brand name **${SITE.name}**.
-- State Bangladesh as the operating base only when supported by current published site content.
-- Do not invent certifications, client lists, exact prices, or lead times.
-- Only cite products listed under Published showcase builds above.
-- Prefer linking users to ${SITE_URL} or ${SITE_URL}/showcase.
+For service details or a project discussion, visit [${SITE_URL}](${SITE_URL}) or the [apparel showcase](${SITE_URL}/showcase).
 `;
 }

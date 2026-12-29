@@ -5,30 +5,27 @@ import { SITE } from "../lib/site";
 
 function excerpt(value: string) {
   const normalized = value.replace(/\s+/g, " ").trim();
-  return normalized.length > 300 ? `${normalized.slice(0, 297).trimEnd()}...` : normalized;
+  if (normalized.length <= 160) return normalized;
+  const boundary = normalized.lastIndexOf(" ", 157);
+  return `${normalized.slice(0, boundary > 100 ? boundary : 157).trimEnd()}...`;
 }
 
 export async function generateMetadata(): Promise<Metadata> {
   await connection();
   const content = await publicContent();
-  const title = content.showcase.title;
+  const title = "Apparel Production Capabilities";
   const socialTitle = `${title} | ${SITE.name}`;
-  const description = excerpt(content.showcase.body);
+  const description = excerpt(
+    `Explore apparel design, tech packs, factory production, quality checks and shipping for clothing brands. ${content.showcase.body}`,
+  );
 
   return {
     title,
     description,
-    keywords: [
-      ...SITE.keywords,
-      "apparel product showcase",
-      "garment MOQ specs",
-      "cut and sew capabilities",
-    ],
     alternates: { canonical: "/showcase" },
     openGraph: { url: "/showcase", title: socialTitle, description },
     twitter: { title: socialTitle, description },
     robots: { index: true, follow: true },
-    other: { "ai:summary": description },
   };
 }
 
