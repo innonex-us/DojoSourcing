@@ -22,14 +22,12 @@ export function DesignStudioPanel({
   autoplay: boolean;
   onSelectMode: (mode: DesignMode) => void;
 }) {
-  const description = DESIGN_SERVICES.find((service) => service.mode === mode)?.blurb;
-
   return (
-    <div className="pointer-events-auto mt-3 md:mt-4">
+    <div className="mt-3">
       <div
         role="tablist"
         aria-label="Design and innovation services"
-        className="flex flex-wrap gap-1.5"
+        className="flex flex-wrap gap-x-3 gap-y-1 lg:gap-x-4"
       >
         {DESIGN_SERVICES.map((s) => {
           const Icon = SERVICE_ICONS[s.mode];
@@ -42,19 +40,19 @@ export function DesignStudioPanel({
               aria-selected={on}
               onClick={() => onSelectMode(s.mode)}
               data-cursor="magnet"
-              className={`focus-ring relative flex min-h-10 [@media(max-height:710px)]:min-h-8 items-center justify-center gap-1.5 overflow-hidden border px-2.5 text-xs font-semibold transition-colors ${
+              className={`focus-ring relative flex min-h-9 items-center justify-center gap-1.5 border-b-2 text-sm font-semibold transition-colors ${
                 on
-                  ? "border-chrome bg-chrome text-background"
-                  : "border-border bg-background text-foreground hover:border-brand"
+                  ? "border-brand text-brand"
+                  : "border-transparent text-muted hover:text-brand"
               }`}
             >
-              <Icon className="h-4 w-4 shrink-0" aria-hidden />
+              <Icon className="hidden h-4 w-4 shrink-0 xl:block" aria-hidden />
               <span>{s.label}</span>
               {on && autoplay ? (
                 <span
                   key={`${s.mode}-timer`}
                   aria-hidden
-                  className="pointer-events-none motion-safe:animate-[studio-progress_linear_forwards] absolute inset-x-0 bottom-0 h-[3px] origin-left bg-brand"
+                  className="pointer-events-none motion-safe:animate-[studio-progress_linear_forwards] absolute inset-x-0 -bottom-0.5 h-0.5 origin-left bg-chrome"
                   style={{ animationDuration: `${STUDIO_AUTOPLAY_MS}ms` }}
                 />
               ) : null}
@@ -63,11 +61,6 @@ export function DesignStudioPanel({
         })}
       </div>
 
-      {description ? (
-        <p className="mt-3 text-sm/5 text-foreground md:mt-4 md:leading-relaxed xl:text-base [@media(max-height:710px)]:text-sm/5">
-          {description}
-        </p>
-      ) : null}
     </div>
   );
 }

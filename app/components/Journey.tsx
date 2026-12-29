@@ -8,10 +8,12 @@ import {
   ArrowUpRight,
   Factory,
   Globe,
+  Maximize2,
   PencilRuler,
   Ship,
   ShieldCheck,
   Truck,
+  X,
 } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -95,12 +97,19 @@ export function Journey({
   onSelectStage: (index: number) => void;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const viewer = useRef<HTMLDialogElement>(null);
+  const [expanded, setExpanded] = useState(false);
   const [stagePinned, setStagePinned] = useState(false);
   const [studioMode, setStudioMode] = useState<DesignMode>("techpack");
   const [studioAutoplay, setStudioAutoplay] = useState(true);
 
+  const activeStage = STAGES[activeStep];
+  const service = DESIGN_SERVICES.find((item) => item.mode === studioMode)!;
+  const artwork = activeStage.id === "design-innovation" ? service : activeStage;
+  const autoplay = studioAutoplay && stagePinned && !expanded && activeStage.id === "design-innovation";
+
   useEffect(() => {
-    if (!studioAutoplay || !stagePinned || STAGES[activeStep].id !== "design-innovation") return;
+    if (!autoplay) return;
     const id = window.setInterval(() => {
       setStudioMode((cur) => {
         const idx = DESIGN_SERVICES.findIndex((s) => s.mode === cur);
@@ -108,7 +117,7 @@ export function Journey({
       });
     }, STUDIO_AUTOPLAY_MS);
     return () => window.clearInterval(id);
-  }, [studioAutoplay, stagePinned, activeStep]);
+  }, [autoplay]);
 
   useGSAP(
     () => {
@@ -189,7 +198,7 @@ export function Journey({
       className="journey-section relative scroll-mt-28 border-t border-border bg-background md:motion-safe:[@media(min-height:600px)]:scroll-mt-0"
       aria-label="Dojo Design, Sourcing, Production, Quality & Shipment Slider"
     >
-      <div className="journey-stage mx-auto flex w-full max-w-[1480px] flex-col px-5 pt-4 pb-36 md:px-6 md:pb-6 md:motion-safe:[@media(min-height:600px)]:min-h-svh md:motion-safe:[@media(min-height:600px)]:pt-32 md:motion-safe:[@media(min-height:600px)]:[@media(max-height:710px)]:pt-[116px] [@media(max-height:710px)]:md:pb-3 lg:px-10">
+      <div className="journey-stage mx-auto flex w-full max-w-[1400px] flex-col px-5 pt-4 pb-36 md:px-[5%] md:pb-6 md:motion-safe:[@media(min-height:600px)]:min-h-svh md:motion-safe:[@media(min-height:600px)]:pt-28 [@media(max-height:710px)]:md:pb-3">
         <div className="grid grid-cols-3 gap-x-2 border-b border-border md:grid-cols-6">
           {STAGES.map((stage, idx) => {
             const Icon = stage.icon;
@@ -200,7 +209,7 @@ export function Journey({
                 onClick={() => onSelectStage(idx)}
                 aria-label={`${stage.num} ${stage.title}`}
                 aria-pressed={idx === activeStep}
-                className="focus-ring flex min-h-11 items-center justify-center gap-2 border-b-2 border-transparent py-1 text-xs font-semibold text-muted transition-colors hover:text-chrome aria-pressed:border-brand aria-pressed:text-brand md:min-h-14 md:py-2 xl:text-sm [@media(max-height:710px)]:md:min-h-10"
+                className="focus-ring flex min-h-11 items-center justify-center gap-2 border-b-2 border-transparent py-1 text-xs font-semibold text-muted transition-colors hover:text-chrome aria-pressed:border-brand aria-pressed:text-brand md:min-h-12 md:py-2 xl:text-sm [@media(max-height:740px)]:md:min-h-10"
               >
                 <Icon className="hidden h-5 w-5 shrink-0 lg:block" aria-hidden />
                 <span>{stage.tag}</span>
@@ -210,76 +219,8 @@ export function Journey({
         </div>
         <div className="journey-rail-fill h-0.5 w-full origin-left scale-x-0 bg-brand" />
 
-        <div className="grid flex-1 gap-4 py-4 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-5 md:py-5 [@media(max-height:710px)]:py-2 lg:grid-cols-2 lg:gap-10 xl:gap-16">
-          <div className="grid items-center">
-            {STAGES.map((stage, idx) => (
-              <div
-                key={stage.num}
-                className={`journey-copy col-start-1 row-start-1 ${idx === activeStep ? "" : "invisible"}`}
-              >
-                <h2 className="text-2xl font-extrabold uppercase leading-[1.05] tracking-tight text-brand md:text-3xl lg:text-4xl xl:text-5xl [@media(max-height:710px)]:md:text-3xl">
-                  {stage.title}
-                </h2>
-                {stage.id === "design-innovation" ? (
-                  <DesignStudioPanel
-                    mode={studioMode}
-                    autoplay={studioAutoplay && stagePinned && STAGES[activeStep].id === "design-innovation"}
-                    onSelectMode={(m) => {
-                      setStudioAutoplay(false);
-                      setStudioMode(m);
-                    }}
-                  />
-                ) : (
-                  <div className="mt-3 sm:mt-5">
-                    {"lede" in stage && stage.lede ? (
-                      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-chrome sm:text-xs sm:tracking-[0.22em]">
-                        {stage.lede}
-                      </p>
-                    ) : null}
-                    <p
-                      className={`text-sm/5 text-foreground md:leading-relaxed xl:text-base [@media(max-height:710px)]:text-sm/5 ${
-                        "lede" in stage && stage.lede ? "mt-2 sm:mt-3" : ""
-                      }`}
-                    >
-                      {stage.body}
-                    </p>
-                    {"sectionTitle" in stage && stage.sectionTitle ? (
-                      <>
-                        <h3 className="mt-4 text-xs font-extrabold uppercase tracking-[0.18em] text-chrome sm:text-sm">
-                          {stage.sectionTitle}
-                        </h3>
-                        <p className="mt-1.5 text-sm leading-relaxed text-foreground xl:text-base [@media(max-height:710px)]:text-sm/5">
-                          {stage.sectionBody}
-                        </p>
-                      </>
-                    ) : null}
-                  </div>
-                )}
-
-                {idx === STAGES.length - 1 ? (
-                  <div className="pointer-events-auto mt-6 flex flex-wrap gap-3">
-                    <a
-                      href="#estimator"
-                      data-cursor="magnet"
-                      className="focus-ring inline-flex items-center gap-2 rounded-full bg-cta-red px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-white shadow-[0_12px_28px_rgba(220,38,38,0.3)] transition-transform hover:scale-[1.03]"
-                    >
-                      <span>Estimate Your Run</span>
-                      <ArrowDown className="h-3.5 w-3.5" aria-hidden />
-                    </a>
-                    <Link
-                      href="/showcase"
-                      data-cursor="magnet"
-                      className="focus-ring inline-flex items-center gap-2 rounded-full border border-border bg-surface/90 px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-chrome transition-colors hover:border-brand hover:text-brand"
-                    >
-                      <span>Product Showcase</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-                    </Link>
-                  </div>
-                ) : null}
-              </div>
-            ))}
-          </div>
-          <div className="relative row-start-1 aspect-[7/2] overflow-hidden md:col-start-2 md:aspect-auto">
+        <div className="my-4 flex flex-1 flex-col gap-5 md:gap-6 [@media(max-height:740px)]:my-2 [@media(max-height:740px)]:gap-3">
+          <div className="relative aspect-[7/2] flex-1 overflow-hidden md:motion-safe:[@media(min-height:600px)]:aspect-auto">
             {STAGES.map((stage, idx) => (
               <div
                 key={stage.id}
@@ -294,11 +235,10 @@ export function Journey({
                         src={svc.image}
                         alt={svc.alt}
                         fill
-                        quality={90}
-                        sizes="(max-width: 767px) 90vw, (min-width: 1480px) 670px, 50vw"
+                        unoptimized
                         aria-hidden={!isSlideActive}
-                        className={`object-contain motion-safe:transition-[opacity,scale] motion-safe:duration-700 motion-safe:ease-out ${
-                          isSlideActive ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"
+                        className={`object-contain motion-safe:transition-opacity motion-safe:duration-500 ${
+                          isSlideActive ? "opacity-100" : "opacity-0"
                         }`}
                       />
                     );
@@ -309,18 +249,81 @@ export function Journey({
                     alt={stage.alt}
                     fill
                     preload={idx === 0}
-                    quality={90}
-                    sizes="(max-width: 767px) 90vw, (min-width: 1480px) 670px, 50vw"
+                    unoptimized
                     className={stage.id === "sourcing" || stage.id === "ready-to-ship" ? "object-cover" : "object-contain"}
                   />
                 )}
+              </div>
+            ))}
+            <button
+              type="button"
+              aria-label="View full-size image"
+              aria-haspopup="dialog"
+              onClick={() => {
+                setExpanded(true);
+                viewer.current?.showModal();
+              }}
+              className="focus-ring absolute right-2 bottom-2 grid size-9 place-items-center rounded-full bg-background text-chrome shadow-md transition-colors hover:text-brand md:size-10"
+            >
+              <Maximize2 className="size-4" aria-hidden />
+            </button>
+          </div>
+          <div className="grid items-start">
+            {STAGES.map((stage, idx) => (
+              <div
+                key={stage.id}
+                className={`journey-copy col-start-1 row-start-1 grid gap-3 md:grid-cols-[39%_1fr] md:gap-6 lg:gap-10 ${idx === activeStep ? "" : "invisible"}`}
+              >
+                <div>
+                  <h2 className="text-2xl font-bold uppercase leading-[1.05] tracking-tight text-brand md:text-[clamp(1.5rem,2.6vw,2.5rem)] [@media(max-height:740px)]:md:text-2xl">
+                    {stage.title}
+                  </h2>
+                  {stage.id === "design-innovation" && (
+                    <DesignStudioPanel
+                      mode={studioMode}
+                      autoplay={autoplay}
+                      onSelectMode={(m) => {
+                        setStudioAutoplay(false);
+                        setStudioMode(m);
+                      }}
+                    />
+                  )}
+                  {stage.id === "about-dojo" && (
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      <a
+                        href="#estimator"
+                        data-cursor="magnet"
+                        className="focus-ring inline-flex items-center gap-2 rounded-full bg-cta-red px-5 py-3 text-xs font-bold uppercase tracking-wide text-white"
+                      >
+                        Estimate Your Run <ArrowDown className="size-4" aria-hidden />
+                      </a>
+                      <Link
+                        href="/showcase"
+                        data-cursor="magnet"
+                        className="focus-ring inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-xs font-bold uppercase tracking-wide text-chrome hover:border-brand hover:text-brand"
+                      >
+                        Product Showcase <ArrowUpRight className="size-4" aria-hidden />
+                      </Link>
+                    </div>
+                  )}
+                </div>
+                <div className="text-sm/5 text-foreground md:pr-16 lg:pr-24 xl:text-base/6 [@media(max-height:740px)]:text-sm/5">
+                  {"lede" in stage && <p className="mb-1 font-bold">{stage.lede}</p>}
+                  <p>{stage.id === "design-innovation" ? service.blurb : stage.body}</p>
+                  {"sectionTitle" in stage && (
+                    <>
+                      <h3 className="mt-2 font-bold">{stage.sectionTitle}</h3>
+                      <p>{stage.sectionBody}</p>
+                    </>
+                  )}
+                </div>
               </div>
             ))}
           </div>
         </div>
 
         {/* Bottom Telemetry Bar */}
-        <div className="pointer-events-none relative z-10 mx-auto hidden w-full max-w-[1400px] items-center justify-between pr-40 md:motion-safe:[@media(min-height:600px)]:flex text-xs font-semibold text-muted [@media(max-height:620px)]:hidden">
+        <div className="pointer-events-none relative z-10 mx-auto hidden w-full max-w-[1400px] items-center justify-between pr-40 md:motion-safe:[@media(min-height:600px)]:flex text-xs font-semibold text-muted [@media(max-height:820px)]:hidden">
           <span>Scroll or select a stage to explore</span>
           <Link
             href="/showcase"
@@ -331,6 +334,28 @@ export function Journey({
           </Link>
         </div>
       </div>
+      <dialog
+        ref={viewer}
+        aria-label="Full-size image"
+        onClose={() => setExpanded(false)}
+        className="m-auto max-h-[92svh] w-[96vw] max-w-none overflow-hidden bg-background text-chrome backdrop:bg-black/80"
+      >
+        <button
+          type="button"
+          aria-label="Close full-size image"
+          className="focus-ring absolute top-3 right-3 z-10 grid size-11 place-items-center rounded-full bg-background shadow-lg hover:text-brand"
+          onClick={() => viewer.current?.close()}
+        >
+          <X className="size-5" aria-hidden />
+        </button>
+        {expanded && (
+          <div className="h-[92svh] overflow-auto overscroll-contain">
+            <div className="relative h-full w-full min-w-[900px]">
+              <NextImage src={artwork.image} alt={artwork.alt} fill unoptimized className="object-contain" />
+            </div>
+          </div>
+        )}
+      </dialog>
     </section>
   );
 }
