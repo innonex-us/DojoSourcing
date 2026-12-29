@@ -115,7 +115,7 @@ export function Estimator({
         <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.3em] text-brand">
-              • Run Planner
+              {content.eyebrow}
             </p>
             <h2 className="mt-3 text-3xl font-bold uppercase tracking-wide text-chrome md:text-5xl">{content.title}</h2>
           </div>
@@ -255,7 +255,7 @@ export function Estimator({
               data-cursor="magnet"
               className="focus-ring mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-brand px-7 py-4 text-xs font-bold uppercase tracking-[0.22em] text-white shadow-[0_12px_28px_rgba(220,38,38,0.3)] transition-transform hover:scale-[1.02]"
             >
-              <span>Lock Estimate &amp; Start Quote</span>
+              <span>{content.quoteButton}</span>
               <ArrowDown className="h-4 w-4" aria-hidden />
             </button>
           </div>

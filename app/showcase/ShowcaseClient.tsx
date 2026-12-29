@@ -103,7 +103,7 @@ export function ShowcaseClient({ content, seoSlot }: { content: SiteContent; seo
     <div ref={root} className="relative min-h-svh bg-background text-foreground">
       <KineticCursor />
 
-      <Header
+      <Header navigation={content.home.navigation}
         activeSection="SAMPLE ROOM"
         mode="showcase"
         onNavigate={navigateTo}
@@ -123,26 +123,26 @@ export function ShowcaseClient({ content, seoSlot }: { content: SiteContent; seo
                 data-cursor="magnet"
                 className="focus-ring inline-flex w-fit items-center gap-2 rounded-full border border-border px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-chrome transition-colors hover:border-brand hover:text-brand"
               >
-                ← Back To 3D Journey
+                ← {content.showcase.backButton}
               </Link>
               <Link
                 href="/#estimator"
                 data-cursor="magnet"
                 className="focus-ring inline-flex w-fit items-center gap-2 rounded-full bg-brand px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-white transition-transform hover:scale-[1.03]"
               >
-                Estimate Run ↗
+                {content.showcase.estimateButton} ↗
               </Link>
             </div>
           </div>
         </section>
 
-        <Projects projects={content.projects} title={content.showcase.projectsTitle} />
-        <Expertise expertise={content.expertise} title={content.showcase.expertiseTitle} />
+        <Projects projects={content.projects} copy={content.showcase} />
+        <Expertise expertise={content.expertise} copy={content.showcase} />
         <Contact content={content.home.contact} />
         {seoSlot}
       </main>
 
-      <Footer content={content.home.footer} email={content.home.contact.email} />
+      <Footer logo={content.home.navigation.logo} content={content.home.footer} email={content.home.contact.email} />
       <Fabs
         theme={theme}
         accent={accent}

@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Mail } from "lucide-react";
 import type { SiteContent } from "../lib/content";
-import { SERVICES, SITE } from "../lib/site";
+import { SERVICES } from "../lib/site";
 
 /**
  * Server-rendered company information for visitors and search engines.
  */
-export function HomeSeoContent({ home, faqs }: SiteContent) {
+export function HomeSeoContent({ home, faqs, overviewServices }: SiteContent) {
   return (
     <section
       id="company-overview"
@@ -18,7 +18,7 @@ export function HomeSeoContent({ home, faqs }: SiteContent) {
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-brand">
-              About {SITE.shortName}
+              {home.overview.eyebrow}
             </p>
             <h2
               id="company-overview-heading"
@@ -33,7 +33,7 @@ export function HomeSeoContent({ home, faqs }: SiteContent) {
                   Hub
                 </p>
                 <p className="mt-1 text-xs font-extrabold uppercase text-chrome sm:text-sm">
-                  {SITE.foundingLocation}
+                  {home.overview.hub}
                 </p>
               </div>
               <div>
@@ -41,7 +41,7 @@ export function HomeSeoContent({ home, faqs }: SiteContent) {
                   Standard
                 </p>
                 <p className="mt-1 text-xs font-extrabold uppercase text-chrome sm:text-sm">
-                  AQL 2.5 QC
+                  {home.overview.standard}
                 </p>
               </div>
               <div>
@@ -49,7 +49,7 @@ export function HomeSeoContent({ home, faqs }: SiteContent) {
                   Scope
                 </p>
                 <p className="mt-1 text-xs font-extrabold uppercase text-chrome sm:text-sm">
-                  Design to delivery
+                  {home.overview.scope}
                 </p>
               </div>
             </div>
@@ -62,7 +62,7 @@ export function HomeSeoContent({ home, faqs }: SiteContent) {
               data-cursor="magnet"
               className="focus-ring inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white transition-transform hover:scale-[1.02]"
             >
-              <span>Product Showcase</span>
+              <span>{home.navigation.showcaseButton}</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
             <a
@@ -80,13 +80,13 @@ export function HomeSeoContent({ home, faqs }: SiteContent) {
         <div className="space-y-10 lg:col-span-7">
           <div>
             <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-brand">
-              Apparel services
+              {home.overview.servicesTitle}
             </h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              {SERVICES.map((service, idx) => (
+              {overviewServices.map((service, idx) => (
                 <Link
                   key={service.name}
-                  href={service.path}
+                  href={SERVICES[idx].path}
                   data-cursor="magnet"
                   className="focus-ring group flex flex-col justify-between border border-border bg-surface p-5 transition-colors hover:border-brand/60"
                 >
@@ -114,7 +114,7 @@ export function HomeSeoContent({ home, faqs }: SiteContent) {
 
           <div>
             <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-brand">
-              Common production questions
+              {home.overview.faqTitle}
             </h3>
             <dl className="mt-4 grid gap-4 sm:grid-cols-2">
               {faqs.map((faq, i) => (
@@ -142,7 +142,7 @@ export function HomeSeoContent({ home, faqs }: SiteContent) {
   );
 }
 
-export function ShowcaseSeoContent({ expertise, projects }: SiteContent) {
+export function ShowcaseSeoContent({ expertise, projects, showcase }: SiteContent) {
   return (
     <section
       id="showcase-overview"
@@ -154,11 +154,10 @@ export function ShowcaseSeoContent({ expertise, projects }: SiteContent) {
           id="showcase-overview-heading"
           className="text-xl font-extrabold uppercase tracking-[0.08em] text-chrome md:text-2xl"
         >
-          Apparel capabilities at a glance
+          {showcase.overviewTitle}
         </h2>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
-          {SITE.name} helps clothing brands develop and ship apparel from
-          Bangladesh. Explore the services and production examples below.
+          {showcase.overviewBody}
         </p>
 
         <div className="mt-8 grid gap-8 md:grid-cols-2">

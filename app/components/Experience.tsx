@@ -15,9 +15,10 @@ const BRAND_LOGOS = [
   { name: "CRESTLINE RETAIL", mark: "crest", bg: "#0d162c", fg: "#e6ecf5", accent: "#2563eb" },
 ] as const;
 
-export function Experience({ content }: { content: SiteContent["home"]["experience"] }) {
-  const rowOne = [...BRAND_LOGOS, ...BRAND_LOGOS];
-  const rowTwo = [...BRAND_LOGOS.slice().reverse(), ...BRAND_LOGOS.slice().reverse()];
+export function Experience({ content, brands }: { brands: SiteContent["brands"]; content: SiteContent["home"]["experience"] }) {
+  const visible = BRAND_LOGOS.map((style, i) => ({ ...style, ...brands[i] })).filter((brand) => brand.published);
+  const rowOne = [...visible, ...visible];
+  const rowTwo = [...visible.slice().reverse(), ...visible.slice().reverse()];
 
   return (
     <section
@@ -27,7 +28,7 @@ export function Experience({ content }: { content: SiteContent["home"]["experien
       <div className="mx-auto max-w-[900px] px-5 text-center md:px-8">
         <div className="mx-auto mb-5 inline-flex items-center gap-2.5 rounded-full border border-border bg-white px-3.5 py-1.5 shadow-sm">
           <Image
-            src="/favicon.svg"
+            src={content.badge} unoptimized
             alt=""
             width={20}
             height={20}
@@ -60,17 +61,18 @@ export function Experience({ content }: { content: SiteContent["home"]["experien
 
 function BrandTile({
   name,
+  image,
   mark,
   bg,
   fg,
   accent,
-}: (typeof BRAND_LOGOS)[number]) {
+}: Omit<(typeof BRAND_LOGOS)[number], "name"> & { image: string; name: string }) {
   return (
     <div
       className="flex h-32 w-44 shrink-0 flex-col items-center justify-center gap-3 border border-border/50 px-4 text-center transition-transform duration-300 hover:scale-[1.04] md:h-40 md:w-48"
       style={{ backgroundColor: bg, color: fg }}
     >
-      <BrandMark kind={mark} color={fg} accent={accent} />
+      {image ? <Image src={image} alt="" width={100} height={52} unoptimized className="h-12 w-24 object-contain" /> : <BrandMark kind={mark} color={fg} accent={accent} />}
       <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] md:text-[11px]">
         {name}
       </span>

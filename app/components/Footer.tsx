@@ -2,13 +2,13 @@ import type { SiteContent } from "../lib/content";
 import Image from "next/image";
 import Link from "next/link";
 
-export function Footer({ content, email }: { content: SiteContent["home"]["footer"]; email: string }) {
+export function Footer({ content, email, logo }: { logo: string; content: SiteContent["home"]["footer"]; email: string }) {
   return (
     <footer className="border-t border-border px-5 py-16 md:px-8">
       <div className="mx-auto grid max-w-[1400px] gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Image
-            src="/logo.svg"
+            src={logo} unoptimized
             alt="Dojo Design & Sourcing"
             width={595}
             height={169}
@@ -19,22 +19,22 @@ export function Footer({ content, email }: { content: SiteContent["home"]["foote
 
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand">
-            Pipeline
+            {content.pipeline}
           </p>
           <ul className="mt-4 space-y-2.5 text-sm text-muted">
             <li>
               <Link href="/#journey" className="focus-ring transition-colors hover:text-chrome">
-                3D Supply Journey
+                {content.journeyLink}
               </Link>
             </li>
             <li>
               <Link href="/#estimator" className="focus-ring transition-colors hover:text-chrome">
-                Run Estimator
+                {content.estimatorLink}
               </Link>
             </li>
             <li>
               <Link href="/showcase" className="focus-ring transition-colors hover:text-chrome">
-                Product Showcase
+                {content.showcaseLink}
               </Link>
             </li>
           </ul>
@@ -42,7 +42,7 @@ export function Footer({ content, email }: { content: SiteContent["home"]["foote
 
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand">
-            Support
+            {content.support}
           </p>
           <ul className="mt-4 space-y-2.5 text-sm text-muted">
             <li>
@@ -55,17 +55,17 @@ export function Footer({ content, email }: { content: SiteContent["home"]["foote
             </li>
             <li>
               <Link href="/showcase#expertise" className="focus-ring transition-colors hover:text-chrome">
-                Capabilities
+                {content.expertiseLink}
               </Link>
             </li>
             <li>
               <Link href="/#friction" className="focus-ring transition-colors hover:text-chrome">
-                Supply Chain FAQ
+                {content.faqLink}
               </Link>
             </li>
             <li>
               <Link href="/#about-dojo" className="focus-ring transition-colors hover:text-chrome">
-                About Dojo
+                {content.aboutLink}
               </Link>
             </li>
           </ul>
@@ -73,7 +73,7 @@ export function Footer({ content, email }: { content: SiteContent["home"]["foote
       </div>
 
       <div className="mx-auto mt-14 border-t border-border pt-6 text-center text-[11px] uppercase tracking-[0.18em] text-muted">
-        ©2026 All rights reserved by Dojo Design & Sourcing
+        {content.copyright}
       </div>
     </footer>
   );

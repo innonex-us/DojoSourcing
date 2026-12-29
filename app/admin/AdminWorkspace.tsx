@@ -6,17 +6,16 @@ import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
   Bell,
+  ChevronDown,
   ChevronRight,
   House,
   Images,
   LayoutDashboard,
-  LayoutList,
   LogOut,
   Menu,
   MessageSquareText,
   PanelLeftClose,
   PanelLeftOpen,
-  Pencil,
   Shirt,
   Settings2,
   X,
@@ -31,7 +30,7 @@ import {
   type ReactNode,
 } from "react";
 import type { SiteContent } from "../lib/content";
-import { pathForSection, sectionRoutes, type AdminSection } from "./admin-data";
+import { homeSections, sectionRoutes } from "./admin-data";
 
 export const primary =
   "inline-flex min-h-10 items-center justify-center gap-2 rounded-md bg-[#c6232d] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#a71d26] disabled:opacity-50";
@@ -190,19 +189,30 @@ export function AdminWorkspace({
   );
 }
 
-const sectionIcons: Record<AdminSection, typeof Shirt> = {
-  projects: Shirt,
-  showcase: Settings2,
-  expertise: LayoutList,
-  home: House,
-  stages: Images,
-  services: Pencil,
-  faqs: MessageSquareText,
-};
-
-const groups: { label: string; sections: AdminSection[] }[] = [
-  { label: "Catalog", sections: ["projects", "showcase", "expertise"] },
-  { label: "Website", sections: ["home", "stages", "services", "faqs"] },
+const groups = [
+  {
+    label: "Home page",
+    icon: House,
+    links: [
+      { label: "All sections", href: "/admin/home" },
+      ...homeSections.map(({ key, title }) => ({ label: title, href: `/admin/home/${key}/edit` })),
+      { label: sectionRoutes.brands.title, href: "/admin/brands" },
+      { label: sectionRoutes.overviewServices.title, href: "/admin/overview-services" },
+      { label: "Journey slides", href: "/admin/journey" },
+      { label: "Design services", href: "/admin/design-services" },
+      { label: "FAQs", href: "/admin/faqs" },
+    ],
+  },
+  {
+    label: "Showcase",
+    icon: Shirt,
+    links: [
+      { label: "All items", href: "/admin/showcase" },
+      { label: "Add item", href: "/admin/showcase/new/edit" },
+      { label: "Showcase page", href: "/admin/showcase-page/settings/edit" },
+      { label: "Expertise", href: "/admin/expertise" },
+    ],
+  },
 ];
 
 function AdminSidebar({
@@ -214,6 +224,7 @@ function AdminSidebar({
   onNavigate?: () => void;
 }) {
   const { unreadCount } = useAdminWorkspace();
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const linkClass = `flex h-11 items-center rounded-md text-[13px] font-medium text-[#c8d1df] transition-colors hover:bg-white/5 hover:text-white aria-[current=page]:bg-[#273449] aria-[current=page]:font-semibold aria-[current=page]:text-white aria-[current=page]:shadow-[inset_3px_0_#ec4650] ${collapsed ? "justify-center" : "gap-3 px-4"}`;
   const current = (href: string) => pathname === href || pathname.startsWith(href + "/");
   return (
@@ -240,21 +251,55 @@ function AdminSidebar({
           <MessageSquareText size={18} /> {!collapsed && "Let's Discuss"}
           {!collapsed && !!unreadCount && <span className="ml-auto rounded bg-[#c6232d] px-1.5 py-0.5 text-xs text-white">{unreadCount}</span>}
         </Link>
-        {groups.map(({ label, sections }) => (
-          <div key={label} className="space-y-1 pt-6">
-            {collapsed ? <div className="mb-3 border-t border-white/10" /> :
-              <p className="mb-2 px-4 text-[11px] font-semibold uppercase tracking-[.15em] text-[#96a5bb]">{label}</p>}
-            {sections.map((key) => {
-              const Icon = sectionIcons[key];
-              const href = pathForSection(key);
-              return (
-                <Link key={key} href={href} onClick={onNavigate} aria-current={current(href) ? "page" : undefined} title={sectionRoutes[key].title} className={linkClass}>
-                  <Icon size={18} /> {!collapsed && sectionRoutes[key].title}
-                </Link>
-              );
-            })}
-          </div>
-        ))}
+        <div className="my-4 border-t border-white/10" />
+        {groups.map(({ label, icon: Icon, links }) => {
+          const active = links.find(({ href }) => href === pathname) ??
+            links.find(({ href }) => current(href));
+          const open = !collapsed && (expanded[label] ?? Boolean(active));
+          return (
+            <div key={label}>
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-label={label}
+                title={label}
+                onClick={() => {
+                  if (collapsed) onToggle?.();
+                  setExpanded((state) => ({ ...state, [label]: !open }));
+                }}
+                className={`w-full ${linkClass} ${active ? "bg-white/5 text-white" : ""}`}
+              >
+                <Icon size={18} />
+                {!collapsed && <>
+                  {label}
+                  <ChevronDown size={16} className={`ml-auto transition-transform ${open ? "rotate-180" : ""}`} />
+                </>}
+              </button>
+              {open && (
+                <div className="my-1 ml-6 space-y-0.5 border-l border-white/15 pl-3">
+                  {links.map(({ href, label: childLabel }) => (
+                    <Link
+                      key={href}
+                      href={href}
+                      onClick={onNavigate}
+                      aria-current={active?.href === href ? "page" : undefined}
+                      className="flex min-h-9 items-center rounded-md px-3 py-2 text-xs font-medium text-[#c8d1df] hover:bg-white/5 hover:text-white aria-[current=page]:bg-[#273449] aria-[current=page]:text-white aria-[current=page]:shadow-[inset_3px_0_#ec4650]"
+                    >
+                      {childLabel}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+        <div className="my-4 border-t border-white/10" />
+        <Link href="/admin/gallery" onClick={onNavigate} aria-current={current("/admin/gallery") ? "page" : undefined} title="Gallery" className={linkClass}>
+          <Images size={18} /> {!collapsed && "Gallery"}
+        </Link>
+        <Link href="/admin/settings" onClick={onNavigate} aria-current={current("/admin/settings") ? "page" : undefined} title="Admin settings" className={linkClass}>
+          <Settings2 size={18} /> {!collapsed && "Admin settings"}
+        </Link>
       </nav>
       <div className={`mt-10 flex items-center border-t border-white/15 py-6 text-xs font-semibold ${collapsed ? "justify-center" : "gap-3 px-3"}`}>
         <span className="grid size-8 place-items-center rounded-full bg-white/10">SA</span>
@@ -291,12 +336,14 @@ function AdminTopbar({
     };
   }, [open]);
 
-  const routeTitle =
-    pathname === "/admin"
-      ? "Overview"
-      : pathname.startsWith("/admin/messages")
-        ? "Let's Discuss"
-        : Object.values(sectionRoutes).find((route) => pathname.split("/")[2] === route.slug)?.title ?? "Content";
+  const slug = pathname.split("/")[2];
+  const routeTitles: Record<string, string> = {
+    messages: "Let's Discuss",
+    gallery: "Gallery",
+    settings: "Admin settings",
+  };
+  const routeTitle = !slug ? "Overview" : routeTitles[slug] ??
+    Object.values(sectionRoutes).find((route) => slug === route.slug)?.title ?? "Content";
 
   return (
     <header className="sticky top-0 z-20 flex h-[68px] items-center justify-between gap-3 border-b border-[#e3dfdc] bg-white px-4 sm:px-7 xl:px-10">
@@ -388,6 +435,7 @@ function AdminFrame({ children }: { children: ReactNode }) {
     <div onClickCapture={guardNavigation} className="min-h-svh bg-[#f7f5f2] text-[#182235] [&_a:focus-visible]:outline-2 [&_button:focus-visible]:outline-2 [&_input:focus-visible]:outline-2 [&_select:focus-visible]:outline-2 [&_textarea:focus-visible]:outline-2">
       <aside className={`fixed inset-y-0 left-0 z-10 hidden overflow-y-auto bg-[#111c30] lg:block ${collapsed ? "w-16" : "w-64"}`}>
         <AdminSidebar
+          key={pathname}
           pathname={pathname}
           collapsed={collapsed}
           onToggle={() => setCollapsed((value) => !value)}
@@ -407,6 +455,7 @@ function AdminFrame({ children }: { children: ReactNode }) {
           <X />
         </button>
         <AdminSidebar
+          key={pathname}
           pathname={pathname}
           collapsed={false}
           onNavigate={() => drawer.current?.close()}

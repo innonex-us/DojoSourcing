@@ -27,12 +27,14 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const stageIcons = [Globe, PencilRuler, Factory, ShieldCheck, Truck, Ship];
 
 export function Journey({
+  navigation,
   stages,
   services,
   activeStep,
   onStageChange,
   onSelectStage,
 }: {
+  navigation: SiteContent["home"]["navigation"];
   stages: SiteContent["stages"];
   services: SiteContent["services"];
   activeStep: number;
@@ -243,14 +245,14 @@ export function Journey({
                         data-cursor="magnet"
                         className="focus-ring inline-flex items-center gap-2 rounded-full bg-cta-red px-5 py-3 text-xs font-bold uppercase tracking-wide text-white"
                       >
-                        Estimate Your Run <ArrowDown className="size-4" aria-hidden />
+                        {navigation.estimateButton} <ArrowDown className="size-4" aria-hidden />
                       </a>
                       <Link
                         href="/showcase"
                         data-cursor="magnet"
                         className="focus-ring inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-xs font-bold uppercase tracking-wide text-chrome hover:border-brand hover:text-brand"
                       >
-                        Product Showcase <ArrowUpRight className="size-4" aria-hidden />
+                        {navigation.showcaseButton} <ArrowUpRight className="size-4" aria-hidden />
                       </Link>
                     </div>
                   )}
@@ -272,12 +274,12 @@ export function Journey({
 
         {/* Bottom Telemetry Bar */}
         <div className="pointer-events-none relative z-10 mx-auto hidden w-full max-w-[1400px] items-center justify-between pr-40 md:motion-safe:[@media(min-height:821px)]:flex text-xs font-semibold text-muted">
-          <span>Scroll or select a stage to explore</span>
+          <span>{navigation.scrollText}</span>
           <Link
             href="/showcase"
             className="pointer-events-auto inline-flex items-center gap-1.5 transition-colors hover:text-brand"
           >
-            <span>Product Showcase</span>
+            <span>{navigation.showcaseButton}</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
           </Link>
         </div>

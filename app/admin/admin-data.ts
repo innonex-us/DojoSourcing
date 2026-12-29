@@ -1,10 +1,12 @@
 import type { SiteContent } from "../lib/content";
 
-export type AdminSection = "projects" | "showcase" | "expertise" | "home" | "stages" | "services" | "faqs";
+export type AdminSection = "brands" | "overviewServices" | "projects" | "showcase" | "expertise" | "home" | "stages" | "services" | "faqs";
 export type EditorFields = Record<string, string | boolean>;
 export type AdminRow = { key: string; title: string; detail: string; image?: string; published?: boolean };
 
 export const sectionRoutes: Record<AdminSection, { slug: string; title: string; group: "catalog" | "website" }> = {
+  brands: { slug: "brands", title: "Brand logos", group: "website" },
+  overviewServices: { slug: "overview-services", title: "Service summaries", group: "website" },
   projects: { slug: "showcase", title: "Showcase", group: "catalog" },
   showcase: { slug: "showcase-page", title: "Showcase page", group: "website" },
   expertise: { slug: "expertise", title: "Expertise", group: "website" },
@@ -15,6 +17,7 @@ export const sectionRoutes: Record<AdminSection, { slug: string; title: string; 
 };
 
 export const homeSections: { key: keyof SiteContent["home"]; title: string }[] = [
+  { key: "navigation", title: "Navigation & logo" },
   { key: "hero", title: "Hero" },
   { key: "experience", title: "Experience" },
   { key: "estimator", title: "Run estimator" },
@@ -26,6 +29,18 @@ export const homeSections: { key: keyof SiteContent["home"]; title: string }[] =
 
 export const fieldLabels: Record<string, string> = {
   title: "Title",
+  name: "Name",
+  description: "Description",
+  logo: "Site logo",
+  badge: "Network badge",
+  poster: "Hero poster",
+  video: "Hero background",
+  linkedin: "LinkedIn URL",
+  instagram: "Instagram URL",
+  x: "X URL",
+  receipt: "Confirmation message",
+  placeholder: "Project details prompt",
+  published: "Visible on the website",
   meta: "Subtitle",
   category: "Category",
   moq: "Minimum order",
@@ -49,7 +64,7 @@ export const fieldLabels: Record<string, string> = {
   bullet: "Highlight",
   projectsTitle: "Items heading",
   expertiseTitle: "Expertise heading",
-  published: "Visible on the showcase",
+
 };
 
 export function sectionFromSlug(slug: string): AdminSection | null {
@@ -65,7 +80,7 @@ function itemIndex(content: SiteContent, section: AdminSection, key: string) {
   if (section === "expertise") return content.expertise.findIndex((item) => item.id === key);
   if (section === "stages") return content.stages.findIndex((item) => item.id === key);
   if (section === "services") return content.services.findIndex((item) => item.mode === key);
-  if (section === "faqs") return Number(key);
+  if (section === "faqs" || section === "brands" || section === "overviewServices") return Number(key);
   return -1;
 }
 
@@ -94,6 +109,7 @@ export function editorFields(content: SiteContent, section: AdminSection, key: s
   }
 
   const index = itemIndex(content, section, key);
+  if (section === "brands" || section === "overviewServices") return content[section][index] ?? null;
   if (section === "projects") return index < 0 ? null : content.projects[index];
   if (section === "expertise") return index < 0 ? null : content.expertise[index];
   if (section === "services") return index < 0 ? null : content.services[index];
@@ -109,6 +125,13 @@ export function editorFields(content: SiteContent, section: AdminSection, key: s
 }
 
 export function rowsForSection(content: SiteContent, section: AdminSection): AdminRow[] {
+  if (section === "brands" || section === "overviewServices") {
+    return content[section].map((item, index) => ({
+      key: String(index), title: item.name,
+      detail: "description" in item ? item.description : item.published ? "Visible" : "Hidden",
+      image: "image" in item ? item.image : undefined,
+    }));
+  }
   if (section === "projects") {
     return content.projects.map((item) => ({
       key: item.id,
@@ -127,8 +150,8 @@ export function rowsForSection(content: SiteContent, section: AdminSection): Adm
       return {
         key,
         title,
-        detail: "title" in item ? item.title : item.body,
-        image: key === "hero" ? content.home.hero.poster : undefined,
+        detail: "title" in item ? item.title : "body" in item ? item.body : "Header and Journey links",
+        image: key === "hero" ? content.home.hero.poster : key === "navigation" ? content.home.navigation.logo : undefined,
       };
     });
   }
@@ -151,6 +174,10 @@ export function applyEditorFields(
   fields: EditorFields,
 ): SiteContent {
   const updated = structuredClone(content);
+  if (section === "brands" || section === "overviewServices") {
+    Object.assign(updated[section][Number(key)], fields);
+    return updated;
+  }
   if (section === "showcase") {
     Object.assign(updated.showcase, fields);
     return updated;
@@ -194,7 +221,8 @@ export function applyEditorFields(
 
 export function imageOptions(content: SiteContent, initial: SiteContent) {
   const all = [initial, content].flatMap((item) => [
-    item.home.hero.poster,
+    item.home.hero.poster, item.home.navigation.logo, item.home.experience.badge,
+    ...item.brands.map((brand) => brand.image),
     ...item.projects.map((project) => project.image),
     ...item.stages.map((stage) => stage.image),
     ...item.services.map((service) => service.image),

@@ -17,14 +17,15 @@ gsap.registerPlugin(useGSAP, Flip, Draggable, InertiaPlugin);
 type LabMode = "deck" | "grid";
 type CategoryFilter = "all" | "design" | "production" | "logistics";
 
-const CATEGORIES: Array<{ id: CategoryFilter; label: string }> = [
-  { id: "all", label: "All Builds" },
-  { id: "design", label: "Design & 3D" },
-  { id: "production", label: "Factory & QC" },
-  { id: "logistics", label: "Truck & Ocean" },
+export function Projects({ projects, copy }: { projects: SiteContent["projects"]; copy: SiteContent["showcase"] }) {
+  const categories: Array<{ id: CategoryFilter; label: string }> = [
+  { id: "all", label: copy.allLabel },
+  { id: "design", label: copy.designLabel },
+  { id: "production", label: copy.productionLabel },
+  { id: "logistics", label: copy.logisticsLabel },
 ];
 
-export function Projects({ projects, title }: { projects: SiteContent["projects"]; title: string }) {
+
   const sectionRef = useRef<HTMLElement>(null);
   const flipStateRef = useRef<Flip.FlipState | null>(null);
   const [mode, setMode] = useState<LabMode>("grid");
@@ -131,13 +132,13 @@ export function Projects({ projects, title }: { projects: SiteContent["projects"
         <div className="mb-10 flex flex-col gap-6 md:mb-14 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-brand">
-              • The Sample Room
+              {copy.projectsLabel}
             </p>
-            <h2 className="mt-3 text-3xl font-bold uppercase tracking-wide text-chrome md:text-5xl">{title}</h2>
+            <h2 className="mt-3 text-3xl font-bold uppercase tracking-wide text-chrome md:text-5xl">{copy.projectsTitle}</h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
               {mode === "deck"
-                ? "Drag horizontally to browse production builds, or click any card to inspect specifications."
-                : "Filter by stage or click any apparel, factory, or logistics build for full specifications."}
+                ? copy.deckHelp
+                : copy.gridHelp}
             </p>
           </div>
 
@@ -148,7 +149,7 @@ export function Projects({ projects, title }: { projects: SiteContent["projects"
               aria-label="Filter builds by category"
               className="flex flex-wrap gap-2"
             >
-              {CATEGORIES.map((cat) => {
+              {categories.map((cat) => {
                 const active = filter === cat.id;
                 return (
                   <button
@@ -184,7 +185,7 @@ export function Projects({ projects, title }: { projects: SiteContent["projects"
                     : "text-muted hover:text-chrome"
                 }`}
               >
-                Studio Grid
+                {copy.gridLabel}
               </button>
               <button
                 type="button"
@@ -196,7 +197,7 @@ export function Projects({ projects, title }: { projects: SiteContent["projects"
                     : "text-muted hover:text-chrome"
                 }`}
               >
-                Drag Deck
+                {copy.deckLabel}
               </button>
             </div>
           </div>
@@ -327,7 +328,7 @@ export function Projects({ projects, title }: { projects: SiteContent["projects"
                 onClick={() => setActiveBuildId(null)}
                 className="focus-ring inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-white"
               >
-                <span>Estimate Run</span>
+                <span>{copy.estimateButton}</span>
                 <span aria-hidden>↗</span>
               </Link>
               <a
@@ -335,7 +336,7 @@ export function Projects({ projects, title }: { projects: SiteContent["projects"
                 onClick={() => setActiveBuildId(null)}
                 className="focus-ring inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-chrome hover:border-brand hover:text-brand"
               >
-                <span>Request Sample</span>
+                <span>{copy.sampleButton}</span>
               </a>
             </div>
           </div>

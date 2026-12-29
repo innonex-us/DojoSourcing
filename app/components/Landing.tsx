@@ -236,17 +236,18 @@ export function Landing({
       <Preloader />
       <KineticCursor />
 
-      <Header activeSection={SUB_NAV[activeStep].id} mode="home" onNavigate={navigateTo} />
+      <Header navigation={content.home.navigation} activeSection={SUB_NAV[activeStep].id} mode="home" onNavigate={navigateTo} />
       <main>
         <Hero content={content.home.hero} onEnterDojo={() => navigateTo(SUB_NAV[0].id)} />
         <Journey
+          navigation={content.home.navigation}
           stages={content.stages}
           services={content.services}
           activeStep={activeStep}
           onStageChange={setActiveStep}
           onSelectStage={selectStage}
         />
-        <Experience content={content.home.experience} />
+        <Experience brands={content.brands} content={content.home.experience} />
         <Estimator
           content={content.home.estimator}
           onLockEstimate={(payload) => {
@@ -254,7 +255,7 @@ export function Landing({
             navigateTo("#contact");
           }}
         />
-        <Accordion title={content.home.faq.title} faqs={content.faqs} />
+        <Accordion eyebrow={content.home.faq.eyebrow} title={content.home.faq.title} faqs={content.faqs} />
         <Contact
           content={content.home.contact}
           key={estimatePrefill?.summary ?? "default"}
@@ -262,7 +263,7 @@ export function Landing({
         />
         {seoSlot}
       </main>
-      <Footer content={content.home.footer} email={content.home.contact.email} />
+      <Footer logo={content.home.navigation.logo} content={content.home.footer} email={content.home.contact.email} />
       <Fabs
         theme={theme}
         accent={accent}

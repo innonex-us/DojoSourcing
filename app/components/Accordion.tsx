@@ -11,7 +11,7 @@ import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 
 gsap.registerPlugin(useGSAP, ScrambleTextPlugin);
 
-export function Accordion({ faqs, title }: { faqs: SiteContent["faqs"]; title: string }) {
+export function Accordion({ faqs, title, eyebrow }: { eyebrow: string; faqs: SiteContent["faqs"]; title: string }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(0);
 
@@ -48,7 +48,7 @@ export function Accordion({ faqs, title }: { faqs: SiteContent["faqs"]; title: s
       <div className="mx-auto max-w-[1100px]">
         <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.3em] text-brand">
           <ShieldCheck className="h-4 w-4" aria-hidden />
-          <span>Friction Points</span>
+          <span>{eyebrow}</span>
         </p>
         <h2 className="mt-4 max-w-4xl text-3xl font-semibold uppercase leading-[1.1] tracking-wide text-chrome md:text-5xl">{title}</h2>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import type { SiteContent } from "../lib/content";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
@@ -14,10 +15,12 @@ export const SUB_NAV = [
 ] as const;
 
 export function Header({
+  navigation,
   activeSection = SUB_NAV[0].id,
   mode = "home",
   onNavigate,
 }: {
+  navigation: SiteContent["home"]["navigation"];
   activeSection?: string;
   mode?: "home" | "showcase";
   onNavigate?: (selector: string) => void;
@@ -53,7 +56,8 @@ export function Header({
           className="focus-ring site-logo"
         >
           <Image
-            src="/logo.svg"
+            src={navigation.logo}
+            unoptimized
             alt="Dojo Design & Sourcing home"
             width={595}
             height={169}
@@ -69,7 +73,7 @@ export function Header({
               data-cursor="magnet"
               className="focus-ring transition-colors hover:text-brand"
             >
-              Home
+              {navigation.homeLink}
             </Link>
           ) : (
             <Link
@@ -77,7 +81,7 @@ export function Header({
               data-cursor="magnet"
               className="focus-ring transition-colors hover:text-brand"
             >
-              Showcase
+              {navigation.showcaseLink}
             </Link>
           )}
           <Link
@@ -86,7 +90,7 @@ export function Header({
             data-cursor="magnet"
             className="focus-ring transition-colors hover:text-brand"
           >
-            Let&apos;s discuss
+            {navigation.contactLink}
           </Link>
         </div>
       </div>
@@ -100,7 +104,7 @@ export function Header({
           ref={navRef}
           className="relative flex h-12 items-center justify-between gap-6 overflow-x-auto border-y border-border text-sm text-foreground lg:text-base"
         >
-          {SUB_NAV.map((item) => {
+          {SUB_NAV.map((item, index) => {
             const isActive = activeSection === item.id;
             return (
               <Link
@@ -112,7 +116,7 @@ export function Header({
                   isActive ? "border-brand font-bold text-brand" : "border-transparent hover:text-brand"
                 }`}
               >
-                {item.label}
+                {[navigation.sourcing, navigation.design, navigation.production, navigation.quality, navigation.shipping, navigation.about][index]}
               </Link>
             );
           })}

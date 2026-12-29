@@ -22,7 +22,7 @@ gsap.registerPlugin(useGSAP, Flip, ScrollToPlugin);
 
 const EXPERTISE_ICONS = [PenTool, Factory, PackageCheck, Truck, Ship] as const;
 
-export function Expertise({ expertise, title }: { expertise: SiteContent["expertise"]; title: string }) {
+export function Expertise({ expertise, copy }: { expertise: SiteContent["expertise"]; copy: SiteContent["showcase"] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const tabFlipRef = useRef<Flip.FlipState | null>(null);
   const [active, setActive] = useState(0);
@@ -67,13 +67,12 @@ export function Expertise({ expertise, title }: { expertise: SiteContent["expert
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-brand">
-              • The Craft
+              {copy.expertiseLabel}
             </p>
-            <h2 className="mt-3 text-3xl font-semibold uppercase tracking-wide text-chrome md:text-5xl">{title}</h2>
+            <h2 className="mt-3 text-3xl font-semibold uppercase tracking-wide text-chrome md:text-5xl">{copy.expertiseTitle}</h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted">
-            Five integrated stages taking your clothing brand from tech pack to
-            warehouse arrival.
+            {copy.expertiseBody}
           </p>
         </div>
 
@@ -171,7 +170,7 @@ export function Expertise({ expertise, title }: { expertise: SiteContent["expert
                     <span className="flex h-9 w-9 items-center justify-center rounded-full border border-border transition-colors group-hover:border-brand group-hover:bg-brand group-hover:text-white">
                       <Plus className="h-4 w-4" aria-hidden />
                     </span>
-                    <span>Details</span>
+                    <span>{copy.detailsButton}</span>
                   </a>
                 </div>
               </article>

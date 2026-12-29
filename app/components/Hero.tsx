@@ -19,16 +19,16 @@ export function Hero({
       aria-label="Hero"
     >
       {/* Atmospheric Video Backdrop (vividly visible) */}
-      <video
+      {content.video ? <video
         className="hero-video absolute inset-0 h-full w-full object-cover opacity-85"
-        src="/hero-720.mp4"
+        src={content.video}
         poster={content.poster}
         autoPlay
         muted
         loop
         playsInline
         preload="metadata"
-      />
+      /> : <div className="hero-video absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url("${content.poster}")` }} />}
 
       {/* Light Edge Vignette for Text Legibility Without Dimming Video */}
       <div

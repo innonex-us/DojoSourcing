@@ -13,7 +13,7 @@ function excerpt(value: string) {
 export async function generateMetadata(): Promise<Metadata> {
   await connection();
   const content = await publicContent();
-  const title = "Apparel Production Capabilities";
+  const title = content.showcase.title;
   const socialTitle = `${title} | ${SITE.name}`;
   const description = excerpt(
     `Explore apparel design, tech packs, factory production, quality checks and shipping for clothing brands. ${content.showcase.body}`,

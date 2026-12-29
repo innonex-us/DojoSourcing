@@ -171,7 +171,7 @@ export function Contact({
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-brand">
-              • Connect With Us!
+              {content.eyebrow}
             </p>
             <h2 className="mt-4 text-3xl font-bold uppercase leading-[1.08] tracking-wide text-chrome md:text-5xl">{content.title}</h2>
 
@@ -197,16 +197,19 @@ export function Contact({
           </div>
 
           <div className="mt-10 flex items-center gap-3">
-            {SOCIAL_LINKS.map(({ label, Icon }) => (
+            {SOCIAL_LINKS.map(({ label, Icon }) => {
+              const url = content[label.toLowerCase() as "linkedin" | "instagram" | "x"];
+              return url ? (
               <a
                 key={label}
-                href="#contact"
+                href={url} target="_blank" rel="noopener noreferrer"
                 aria-label={label}
                 className="focus-ring flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-brand hover:text-brand"
               >
                 <Icon className="h-4 w-4" aria-hidden />
               </a>
-            ))}
+              ) : null;
+            })}
           </div>
         </div>
 
@@ -230,7 +233,7 @@ export function Contact({
                 {receipt.techPackName
                   ? `Attached tech pack: ${receipt.techPackName}. `
                   : ""}
-                Our sourcing and merchandising leads will respond within 24 hours.
+                {content.receipt}
               </p>
               <button
                 type="button"
@@ -357,7 +360,7 @@ export function Contact({
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   className="focus-ring w-full resize-y border-b border-border bg-transparent py-3 text-sm text-chrome placeholder:text-muted/60 outline-none transition-colors focus:border-brand"
-                  placeholder="Tell us garment type, target quantity, and destination port…"
+                  placeholder={content.placeholder}
                 />
               </div>
 
@@ -375,7 +378,7 @@ export function Contact({
                 data-cursor="magnet"
                 className="focus-ring inline-flex items-center gap-2.5 rounded-full bg-brand px-8 py-4 text-[11px] font-bold uppercase tracking-[0.25em] text-white transition-opacity hover:opacity-95 disabled:opacity-60"
               >
-                <span>{submitting ? "Sending..." : "Send Quote Brief"}</span>
+                <span>{submitting ? "Sending..." : content.submitButton}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </button>
             </form>
