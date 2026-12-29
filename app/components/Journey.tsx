@@ -38,14 +38,14 @@ const STAGES = [
     num: "02",
     id: "design-innovation",
     icon: PencilRuler,
-    tag: "DESIGN AND INNOVATION",
+    tag: "DESIGN & INNOVATION",
     title: "Design and Innovation",
   },
   {
     num: "03",
     id: "production",
     icon: Factory,
-    tag: "FACTORY PRODUCTION",
+    tag: "PRODUCTION",
     title: "Production",
     image: "/images/journey/production.webp",
     alt: "Sewing line producing pink puffer jackets",
@@ -211,7 +211,7 @@ export function Journey({
                 aria-pressed={idx === activeStep}
                 className="focus-ring flex min-h-11 items-center justify-center gap-2 border-b-2 border-transparent py-1 text-xs font-semibold text-muted transition-colors hover:text-chrome aria-pressed:border-brand aria-pressed:text-brand md:min-h-12 md:py-2 xl:text-sm [@media(max-height:740px)]:md:min-h-10"
               >
-                <Icon className="hidden h-5 w-5 shrink-0 lg:block" aria-hidden />
+                <Icon className="hidden h-5 w-5 shrink-0 xl:block" aria-hidden />
                 <span>{stage.tag}</span>
               </button>
             );
@@ -220,11 +220,11 @@ export function Journey({
         <div className="journey-rail-fill h-0.5 w-full origin-left scale-x-0 bg-brand" />
 
         <div className="my-4 flex flex-1 flex-col gap-5 md:gap-6 [@media(max-height:740px)]:my-2 [@media(max-height:740px)]:gap-3">
-          <div className="relative aspect-[7/2] flex-1 overflow-hidden md:motion-safe:[@media(min-height:600px)]:aspect-auto">
+          <div className="relative aspect-[7/2] flex-1 md:motion-safe:[@media(min-height:600px)]:aspect-auto">
             {STAGES.map((stage, idx) => (
               <div
                 key={stage.id}
-                className={`journey-visual absolute inset-0 ${idx === activeStep ? "" : "invisible"}`}
+                className={`journey-visual absolute inset-0 overflow-hidden ${idx === activeStep ? "" : "invisible"}`}
               >
                 {stage.id === "design-innovation" ? (
                   DESIGN_SERVICES.map((svc) => {
@@ -263,7 +263,7 @@ export function Journey({
                 setExpanded(true);
                 viewer.current?.showModal();
               }}
-              className="focus-ring absolute right-2 bottom-2 grid size-9 place-items-center rounded-full bg-background text-chrome shadow-md transition-colors hover:text-brand md:size-10"
+              className="focus-ring absolute right-0 top-full mt-1 grid size-9 place-items-center rounded-full border border-border bg-background text-chrome transition-colors hover:text-brand md:top-auto md:right-2 md:bottom-2 md:size-10"
             >
               <Maximize2 className="size-4" aria-hidden />
             </button>
@@ -275,7 +275,7 @@ export function Journey({
                 className={`journey-copy col-start-1 row-start-1 grid gap-3 md:grid-cols-[39%_1fr] md:gap-6 lg:gap-10 ${idx === activeStep ? "" : "invisible"}`}
               >
                 <div>
-                  <h2 className="text-2xl font-bold uppercase leading-[1.05] tracking-tight text-brand md:text-[clamp(1.5rem,2.6vw,2.5rem)] [@media(max-height:740px)]:md:text-2xl">
+                  <h2 className="pr-10 text-2xl font-bold uppercase leading-[1.05] tracking-tight text-brand md:pr-0 md:text-[clamp(1.5rem,2.6vw,2.5rem)] [@media(max-height:740px)]:md:text-2xl">
                     {stage.title}
                   </h2>
                   {stage.id === "design-innovation" && (
@@ -323,7 +323,7 @@ export function Journey({
         </div>
 
         {/* Bottom Telemetry Bar */}
-        <div className="pointer-events-none relative z-10 mx-auto hidden w-full max-w-[1400px] items-center justify-between pr-40 md:motion-safe:[@media(min-height:600px)]:flex text-xs font-semibold text-muted [@media(max-height:820px)]:hidden">
+        <div className="pointer-events-none relative z-10 mx-auto hidden w-full max-w-[1400px] items-center justify-between pr-40 md:motion-safe:[@media(min-height:821px)]:flex text-xs font-semibold text-muted">
           <span>Scroll or select a stage to explore</span>
           <Link
             href="/showcase"
@@ -349,9 +349,16 @@ export function Journey({
           <X className="size-5" aria-hidden />
         </button>
         {expanded && (
-          <div className="h-[92svh] overflow-auto overscroll-contain">
-            <div className="relative h-full w-full min-w-[900px]">
-              <NextImage src={artwork.image} alt={artwork.alt} fill unoptimized className="object-contain" />
+          <div className="max-h-[92svh] overflow-auto overscroll-contain">
+            <div className="flex min-h-[60svh] min-w-max items-center justify-center py-16">
+              <NextImage
+                src={artwork.image}
+                alt={artwork.alt}
+                width={1512}
+                height={430}
+                unoptimized
+                className="h-auto w-auto max-w-none"
+              />
             </div>
           </div>
         )}

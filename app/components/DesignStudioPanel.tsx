@@ -46,7 +46,7 @@ export function DesignStudioPanel({
                   : "border-transparent text-muted hover:text-brand"
               }`}
             >
-              <Icon className="hidden h-4 w-4 shrink-0 xl:block" aria-hidden />
+              <Icon className="hidden h-4 w-4 shrink-0 2xl:block" aria-hidden />
               <span>{s.label}</span>
               {on && autoplay ? (
                 <span
@@ -60,7 +60,6 @@ export function DesignStudioPanel({
           );
         })}
       </div>
-
     </div>
   );
 }
