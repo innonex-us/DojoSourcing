@@ -1,8 +1,8 @@
-import { randomInt } from "node:crypto";
 import { z } from "zod";
 import { NextResponse } from "next/server";
 
 import { apiError, rateLimitResponse, readJsonBody } from "@/app/lib/api";
+import { saveInboxMessage } from "@/app/lib/messages";
 
 const quoteSchema = z.strictObject({
   name: z.string().trim().min(1).max(120),
@@ -29,20 +29,28 @@ export async function POST(req: Request) {
     return apiError("Please check your contact details and project description.", 400);
   }
   const quote = parsed.data;
-  const referenceId = `DJ-${randomInt(100000, 1000000)}`;
+  let saved;
+  try {
+    saved = await saveInboxMessage({
+      name: quote.name,
+      company: quote.company ?? "",
+      email: quote.email,
+      phone: quote.phone ?? "",
+      interests: quote.interests ?? [],
+      message: quote.message,
+      techPackName: quote.techPackName ?? "",
+      techPackSize: quote.techPackSize ?? null,
+    });
+  } catch (error) {
+    console.error("Quote request storage failed", error);
+    return apiError("Unable to receive your request right now. Please try again later.", 503);
+  }
 
   return NextResponse.json(
     {
       ok: true,
-      referenceId,
-      receivedAt: new Date().toISOString(),
-      summary: {
-        name: quote.name,
-        company: quote.company || "Independent Brand",
-        email: quote.email,
-        interests: quote.interests ?? [],
-        techPackName: quote.techPackName || null,
-      },
+      referenceId: saved.message.referenceId,
+      receivedAt: saved.message.receivedAt,
     },
     { status: 200, headers: { "Cache-Control": "no-store" } },
   );

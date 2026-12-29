@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { authenticatedOwner, configured, readOwner } from "../lib/admin";
-import { readContent } from "../lib/storage";
+import { AdminOverview } from "./AdminOverview";
 import { AdminDashboard } from "./AdminDashboard";
 
 export const metadata: Metadata = {
@@ -16,10 +16,9 @@ async function AdminAccess() {
   }
   const owner = await authenticatedOwner();
   if (!owner) {
-    return <AdminDashboard initial={null} revision="" setup={!(await readOwner())} />;
+    return <AdminDashboard setup={!(await readOwner())} />;
   }
-  const { content, revision } = await readContent();
-  return <AdminDashboard initial={content} revision={revision} setup={false} />;
+  return <AdminOverview />;
 }
 
 export default function AdminPage() {

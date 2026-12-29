@@ -1,6 +1,6 @@
-import { get, put, BlobPreconditionFailedError } from "@vercel/blob";
+import { get, list, put, BlobPreconditionFailedError } from "@vercel/blob";
 import { createHash, randomUUID } from "node:crypto";
-import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rename, unlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { contentSchema, defaultContent } from "./content";
 
@@ -61,6 +61,38 @@ export async function writeRecord(key: string, bytes: Buffer, revision = "") {
     if (error instanceof BlobPreconditionFailedError) throw new RevisionConflict();
     throw error;
   }
+}
+
+export async function listRecords(prefix: string) {
+  if (local) {
+    try {
+      const entries = await readdir(join(root, prefix), { withFileTypes: true });
+      return Promise.all(
+        entries
+          .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
+          .map(async (entry) => {
+            const key = `${prefix}${entry.name}`;
+            const record = await readRecord(key);
+            return record ? { key, ...record } : null;
+          }),
+      ).then((records) => records.filter((record) => record !== null));
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+      throw error;
+    }
+  }
+
+  const records: { key: string; bytes: Buffer; revision: string }[] = [];
+  let cursor: string | undefined;
+  do {
+    const page = await list({ prefix, limit: 1000, cursor });
+    for (const blob of page.blobs) {
+      const record = await readRecord(blob.pathname);
+      if (record) records.push({ key: blob.pathname, ...record });
+    }
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  return records;
 }
 
 export async function readContent() {

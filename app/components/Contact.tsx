@@ -142,7 +142,6 @@ export function Contact({
         ok: boolean;
         error?: string;
         referenceId?: string;
-        summary?: { company: string; techPackName: string | null };
       };
 
       if (!res.ok || !json.ok || !json.referenceId) {
@@ -150,8 +149,8 @@ export function Contact({
       } else {
         setReceipt({
           referenceId: json.referenceId,
-          company: json.summary?.company ?? "Your Brand",
-          techPackName: json.summary?.techPackName ?? null,
+          company: payload.company || "Independent Brand",
+          techPackName: techPack?.name ?? null,
         });
       }
     } catch {
