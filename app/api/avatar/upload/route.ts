@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { put } from "@vercel/blob";
 import { NextResponse, type NextRequest } from "next/server";
+import { apiError, rateLimitResponse, readBoundedBody } from "@/app/lib/api";
 import { isAvatarType, MAX_AVATAR_BYTES } from "@/app/lib/avatar";
 import { avatarPrefix, createSession, readSession, setSession } from "../session";
 
@@ -16,35 +17,26 @@ function matchesImageType(bytes: Buffer, type: string) {
 
 export async function POST(request: NextRequest) {
   const filename = request.nextUrl.searchParams.get("filename");
-  const type = request.headers.get("content-type") ?? "";
-  if (!filename?.trim() || !request.body || /[\\/\x00-\x1f]/.test(filename)) {
-    return NextResponse.json({ error: "Choose a file to upload." }, { status: 400 });
+  const type = request.headers.get("content-type")?.split(";")[0].trim() ?? "";
+  if (!filename?.trim() || filename.length > 255 || !request.body || /[\\/\x00-\x1f]/.test(filename)) {
+    return apiError("Choose a valid file to upload.", 400);
   }
   if (!isAvatarType(type)) {
-    return NextResponse.json({ error: "Choose a JPEG, PNG or WebP image." }, { status: 415 });
+    return apiError("Choose a JPEG, PNG or WebP image.", 415);
   }
 
-  const tooLarge = () =>
-    NextResponse.json({ error: "The image must be 4.5 MB or smaller." }, { status: 413 });
-  if (Number(request.headers.get("content-length")) > MAX_AVATAR_BYTES) return tooLarge();
-
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  const reader = request.body.getReader();
-  while (true) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    size += value.byteLength;
-    if (size > MAX_AVATAR_BYTES) {
-      await reader.cancel();
-      return tooLarge();
-    }
-    chunks.push(value);
+  const limited = rateLimitResponse(request, "avatar-upload", 10, 60 * 60 * 1000);
+  if (limited) return limited;
+  const body = await readBoundedBody(request, MAX_AVATAR_BYTES);
+  if (!body.ok) {
+    return apiError(
+      body.status === 413 ? "The image must be 4.5 MB or smaller." : "The upload request is invalid.",
+      body.status,
+    );
   }
-
-  const image = Buffer.concat(chunks, size);
+  const image = body.bytes;
   if (!matchesImageType(image, type)) {
-    return NextResponse.json({ error: "The image does not match its file type." }, { status: 415 });
+    return apiError("The image does not match its file type.", 415);
   }
 
   const session = readSession(request) ?? createSession();
@@ -61,7 +53,8 @@ export async function POST(request: NextRequest) {
     );
     setSession(response, session);
     return response;
-  } catch {
-    return NextResponse.json({ error: "Avatar storage is unavailable. Try again later." }, { status: 503 });
+  } catch (error) {
+    console.error("Avatar upload failed", error);
+    return apiError("Avatar storage is unavailable. Try again later.", 503);
   }
 }

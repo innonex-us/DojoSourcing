@@ -4,11 +4,19 @@ import { publicContent } from "../lib/storage";
 
 export async function GET() {
   await connection();
-  const content = await publicContent();
-  return new Response(llmsSummary(content), {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "no-store",
-    },
-  });
+  try {
+    const content = await publicContent();
+    return new Response(llmsSummary(content), {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
+    });
+  } catch (error) {
+    console.error("Company summary could not be generated", error);
+    return new Response("Company information is temporarily unavailable.", {
+      status: 503,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
 }
