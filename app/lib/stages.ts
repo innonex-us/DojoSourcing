@@ -1,0 +1,51 @@
+export const stages = [
+  {
+    id: "sourcing",
+    tag: "SOURCING",
+    title: "Global Sourcing",
+    image: "/images/apparel-atelier.jpg",
+    alt: "Apparel fabric and trim sourcing desk with swatches and specifications",
+    body: "DOJO connects you directly with apparel factories and fabric and trim suppliers in Bangladesh and China. We match suppliers to your product category, quality standards, target cost, order volume, and delivery timeline. Before you place an order, we compare quotes, confirm minimum order quantities and lead times, and coordinate material samples. Once you select a factory, we support final costing, sample approvals, and bulk production follow-up.",
+  },
+  {
+    id: "design-innovation",
+    tag: "DESIGN & INNOVATION",
+    title: "Design and Innovation",
+  },
+  {
+    id: "production",
+    tag: "PRODUCTION",
+    title: "Production",
+    image: "/images/journey/production.webp",
+    alt: "Sewing line producing pink puffer jackets",
+    body: "DOJO works directly with your factory to keep bulk production aligned with approved samples, specifications, and delivery dates. Before production starts, we confirm material readiness, outstanding approvals, and the production schedule. We then track progress from cutting and sewing through finishing and packing, flag delays or quality issues, and follow up on corrective actions. You receive updates on production status, open issues, and shipment readiness.",
+  },
+  {
+    id: "quality",
+    tag: "QUALITY ASSURANCE",
+    title: "Quality",
+    image: "/images/journey/quality.webp",
+    alt: "Inspectors measuring and checking plaid shirts on the factory floor",
+    body: "DOJO is your second set of eyes on the factory floor in Bangladesh. We check garment measurements, workmanship, finishing, and packaging against your requirements, flag defects early, and follow up on factory corrections. We document findings with photos and measurement records and coordinate final pre-shipment inspections using your AQL criteria.",
+  },
+  {
+    id: "ready-to-ship",
+    tag: "READY TO SHIP",
+    title: "Ready To Ship",
+    image: "/images/apparel-truck.jpg",
+    alt: "Export-ready apparel inventory loaded for port dispatch",
+    lede: "Available stock. Shorter lead times.",
+    body: "Source in-stock apparel, fabrics, home textiles, and handicrafts from Bangladesh. Share your product requirements, target price, and order quantity, and DOJO will check availability with local suppliers.",
+    sectionTitle: "From Stock Check to Shipment",
+    sectionBody:
+      "We share product photos, specifications, available quantities, and estimated dispatch dates. Once you select a stock lot, we can coordinate sample review, pre-shipment quality checks, and dispatch with the supplier.",
+  },
+  {
+    id: "about-dojo",
+    tag: "ABOUT DOJO",
+    title: "About Dojo",
+    image: "/images/journey/about-dojo.webp",
+    alt: "Illustrated container ship carrying cargo across the ocean",
+    body: "DOJO Design & Sourcing is a Bangladesh-based apparel partner for brands and retailers. We bring design, product development, sourcing, production follow-up, and quality assurance together under one team. From the first sketch to pre-shipment inspection, we work directly with factories and suppliers to keep your specifications, approvals, and timelines on track.",
+  },
+] as const;

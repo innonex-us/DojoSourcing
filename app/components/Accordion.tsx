@@ -1,15 +1,17 @@
 "use client";
 
+import type { SiteContent } from "../lib/content";
+
 import { useRef, useState } from "react";
 import { Minus, Plus, ShieldCheck } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
-import { faqs } from "./data";
+
 
 gsap.registerPlugin(useGSAP, ScrambleTextPlugin);
 
-export function Accordion() {
+export function Accordion({ faqs, title }: { faqs: SiteContent["faqs"]; title: string }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(0);
 
@@ -48,26 +50,24 @@ export function Accordion() {
           <ShieldCheck className="h-4 w-4" aria-hidden />
           <span>Friction Points</span>
         </p>
-        <h2 className="mt-4 max-w-4xl text-3xl font-semibold uppercase leading-[1.1] tracking-wide text-chrome md:text-5xl">
-          What&apos;s holding your product back from where it should be?
-        </h2>
+        <h2 className="mt-4 max-w-4xl text-3xl font-semibold uppercase leading-[1.1] tracking-wide text-chrome md:text-5xl">{title}</h2>
 
         <ul className="mt-14 divide-y divide-border border-y border-border">
           {faqs.map((item, i) => {
             const isOpen = open === i;
             return (
-              <li key={item.num} className="faq-item">
+              <li key={String(i + 1).padStart(2, "0")} className="faq-item">
                 <button
                   type="button"
-                  id={`faq-question-${item.num}`}
+                  id={`faq-question-${String(i + 1).padStart(2, "0")}`}
                   aria-expanded={isOpen}
-                  aria-controls={`faq-answer-${item.num}`}
+                  aria-controls={`faq-answer-${String(i + 1).padStart(2, "0")}`}
                   onClick={(e) => handleToggle(e, i, item.title)}
                   data-cursor="magnet"
                   className="focus-ring flex w-full items-center gap-4 py-6 text-left md:gap-8 md:py-8"
                 >
                   <span className="shrink-0 font-mono text-sm font-bold tracking-[0.2em] text-brand">
-                    {item.num}
+                    {String(i + 1).padStart(2, "0")}
                   </span>
                   <span
                     data-faq-title={i}
@@ -91,9 +91,9 @@ export function Accordion() {
                   </span>
                 </button>
                 <div
-                  id={`faq-answer-${item.num}`}
+                  id={`faq-answer-${String(i + 1).padStart(2, "0")}`}
                   role="region"
-                  aria-labelledby={`faq-question-${item.num}`}
+                  aria-labelledby={`faq-question-${String(i + 1).padStart(2, "0")}`}
                   className={`grid transition-[grid-template-rows] duration-300 ease-out ${
                     isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                   }`}

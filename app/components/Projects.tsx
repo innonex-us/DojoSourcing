@@ -1,5 +1,7 @@
 "use client";
 
+import type { SiteContent } from "../lib/content";
+
 import Link from "next/link";
 import { useRef, useState } from "react";
 import Image from "next/image";
@@ -8,7 +10,7 @@ import { useGSAP } from "@gsap/react";
 import { Flip } from "gsap/Flip";
 import { Draggable } from "gsap/Draggable";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
-import { projects } from "./data";
+
 
 gsap.registerPlugin(useGSAP, Flip, Draggable, InertiaPlugin);
 
@@ -22,12 +24,12 @@ const CATEGORIES: Array<{ id: CategoryFilter; label: string }> = [
   { id: "logistics", label: "Truck & Ocean" },
 ];
 
-export function Projects() {
+export function Projects({ projects, title }: { projects: SiteContent["projects"]; title: string }) {
   const sectionRef = useRef<HTMLElement>(null);
   const flipStateRef = useRef<Flip.FlipState | null>(null);
   const [mode, setMode] = useState<LabMode>("grid");
   const [filter, setFilter] = useState<CategoryFilter>("all");
-  const [activeBuildTitle, setActiveBuildTitle] = useState<string | null>(null);
+  const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
 
   const visibleProjects =
     filter === "all"
@@ -35,8 +37,8 @@ export function Projects() {
       : projects.filter((p) => p.category === filter);
 
   const activeBuild =
-    activeBuildTitle !== null
-      ? projects.find((p) => p.title === activeBuildTitle) ?? null
+    activeBuildId !== null
+      ? projects.find((p) => p.id === activeBuildId) ?? null
       : null;
 
   function switchMode(next: LabMode) {
@@ -105,7 +107,7 @@ export function Projects() {
 
   useGSAP(
     () => {
-      if (!activeBuildTitle) return;
+      if (!activeBuildId) return;
       gsap.from(".spec-modal-card", {
         autoAlpha: 0,
         y: 24,
@@ -114,7 +116,7 @@ export function Projects() {
         ease: "power3.out",
       });
     },
-    { scope: sectionRef, dependencies: [activeBuildTitle] },
+    { scope: sectionRef, dependencies: [activeBuildId] },
   );
 
   return (
@@ -131,9 +133,7 @@ export function Projects() {
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-brand">
               • The Sample Room
             </p>
-            <h2 className="mt-3 text-3xl font-bold uppercase tracking-wide text-chrome md:text-5xl">
-              Selected Builds
-            </h2>
+            <h2 className="mt-3 text-3xl font-bold uppercase tracking-wide text-chrome md:text-5xl">{title}</h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
               {mode === "deck"
                 ? "Drag horizontally to browse production builds, or click any card to inspect specifications."
@@ -216,10 +216,11 @@ export function Projects() {
               : "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           }`}
         >
+          {visibleProjects.length === 0 && <p className="text-muted">No items in this category.</p>}
           {visibleProjects.map((project, idx) => (
             <article
-              key={project.title}
-              data-flip-id={`lab-card-${project.title}`}
+              key={project.id}
+              data-flip-id={`lab-card-${project.id}`}
               className={`lab-card group relative overflow-hidden border border-border bg-surface-deep ${
                 mode === "deck"
                   ? "w-[78vw] shrink-0 sm:w-[420px] md:w-[440px]"
@@ -228,12 +229,13 @@ export function Projects() {
             >
               <button
                 type="button"
-                onClick={() => setActiveBuildTitle(project.title)}
+                onClick={() => setActiveBuildId(project.id)}
                 className="focus-ring block w-full text-left"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-surface">
                   <Image
                     src={project.image}
+                    unoptimized={project.image.startsWith("/api/")}
                     alt={project.title}
                     fill
                     sizes="(max-width: 768px) 80vw, 440px"
@@ -270,7 +272,7 @@ export function Projects() {
           role="dialog"
           aria-modal="true"
           aria-label={activeBuild.title}
-          onClick={() => setActiveBuildTitle(null)}
+          onClick={() => setActiveBuildId(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-5 backdrop-blur-sm"
         >
           <div
@@ -288,7 +290,7 @@ export function Projects() {
               </div>
               <button
                 type="button"
-                onClick={() => setActiveBuildTitle(null)}
+                onClick={() => setActiveBuildId(null)}
                 aria-label="Close spec modal"
                 className="focus-ring flex h-9 w-9 items-center justify-center rounded-full border border-border text-sm text-muted hover:border-brand hover:text-brand"
               >
@@ -322,7 +324,7 @@ export function Projects() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/#estimator"
-                onClick={() => setActiveBuildTitle(null)}
+                onClick={() => setActiveBuildId(null)}
                 className="focus-ring inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-white"
               >
                 <span>Estimate Run</span>
@@ -330,7 +332,7 @@ export function Projects() {
               </Link>
               <a
                 href="#contact"
-                onClick={() => setActiveBuildTitle(null)}
+                onClick={() => setActiveBuildId(null)}
                 className="focus-ring inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-chrome hover:border-brand hover:text-brand"
               >
                 <span>Request Sample</span>

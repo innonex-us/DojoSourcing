@@ -19,79 +19,22 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DesignStudioPanel, STUDIO_AUTOPLAY_MS } from "./DesignStudioPanel";
-import { DESIGN_SERVICES, type DesignMode } from "./designStudioData";
+import type { DesignMode } from "./designStudioData";
+import type { SiteContent } from "../lib/content";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const STAGES = [
-  {
-    num: "01",
-    id: "sourcing",
-    icon: Globe,
-    tag: "SOURCING",
-    title: "Global Sourcing",
-    image: "/images/apparel-atelier.jpg",
-    alt: "Apparel fabric and trim sourcing desk with swatches and specifications",
-    body: "DOJO connects you directly with apparel factories and fabric and trim suppliers in Bangladesh and China. We match suppliers to your product category, quality standards, target cost, order volume, and delivery timeline. Before you place an order, we compare quotes, confirm minimum order quantities and lead times, and coordinate material samples. Once you select a factory, we support final costing, sample approvals, and bulk production follow-up.",
-  },
-  {
-    num: "02",
-    id: "design-innovation",
-    icon: PencilRuler,
-    tag: "DESIGN & INNOVATION",
-    title: "Design and Innovation",
-  },
-  {
-    num: "03",
-    id: "production",
-    icon: Factory,
-    tag: "PRODUCTION",
-    title: "Production",
-    image: "/images/journey/production.webp",
-    alt: "Sewing line producing pink puffer jackets",
-    body: "DOJO works directly with your factory to keep bulk production aligned with approved samples, specifications, and delivery dates. Before production starts, we confirm material readiness, outstanding approvals, and the production schedule. We then track progress from cutting and sewing through finishing and packing, flag delays or quality issues, and follow up on corrective actions. You receive updates on production status, open issues, and shipment readiness.",
-  },
-  {
-    num: "04",
-    id: "quality",
-    icon: ShieldCheck,
-    tag: "QUALITY ASSURANCE",
-    title: "Quality",
-    image: "/images/journey/quality.webp",
-    alt: "Inspectors measuring and checking plaid shirts on the factory floor",
-    body: "DOJO is your second set of eyes on the factory floor in Bangladesh. We check garment measurements, workmanship, finishing, and packaging against your requirements, flag defects early, and follow up on factory corrections. We document findings with photos and measurement records and coordinate final pre-shipment inspections using your AQL criteria.",
-  },
-  {
-    num: "05",
-    id: "ready-to-ship",
-    icon: Truck,
-    tag: "READY TO SHIP",
-    title: "Ready To Ship",
-    image: "/images/apparel-truck.jpg",
-    alt: "Export-ready apparel inventory loaded for port dispatch",
-    lede: "Available stock. Shorter lead times.",
-    body: "Source in-stock apparel, fabrics, home textiles, and handicrafts from Bangladesh. Share your product requirements, target price, and order quantity, and DOJO will check availability with local suppliers.",
-    sectionTitle: "From Stock Check to Shipment",
-    sectionBody:
-      "We share product photos, specifications, available quantities, and estimated dispatch dates. Once you select a stock lot, we can coordinate sample review, pre-shipment quality checks, and dispatch with the supplier.",
-  },
-  {
-    num: "06",
-    id: "about-dojo",
-    icon: Ship,
-    tag: "ABOUT DOJO",
-    title: "About Dojo",
-    image: "/images/journey/about-dojo.webp",
-    alt: "Illustrated container ship carrying cargo across the ocean",
-    body: "DOJO Design & Sourcing is a Bangladesh-based apparel partner for brands and retailers. We bring design, product development, sourcing, production follow-up, and quality assurance together under one team. From the first sketch to pre-shipment inspection, we work directly with factories and suppliers to keep your specifications, approvals, and timelines on track.",
-  },
-] as const;
+const stageIcons = [Globe, PencilRuler, Factory, ShieldCheck, Truck, Ship];
 
 export function Journey({
+  stages,
+  services,
   activeStep,
   onStageChange,
   onSelectStage,
 }: {
+  stages: SiteContent["stages"];
+  services: SiteContent["services"];
   activeStep: number;
   onStageChange: (index: number) => void;
   onSelectStage: (index: number) => void;
@@ -103,8 +46,8 @@ export function Journey({
   const [studioMode, setStudioMode] = useState<DesignMode>("techpack");
   const [studioAutoplay, setStudioAutoplay] = useState(true);
 
-  const activeStage = STAGES[activeStep];
-  const service = DESIGN_SERVICES.find((item) => item.mode === studioMode)!;
+  const activeStage = stages[activeStep];
+  const service = services.find((item) => item.mode === studioMode)!;
   const artwork = activeStage.id === "design-innovation" ? service : activeStage;
   const autoplay = studioAutoplay && stagePinned && !expanded && activeStage.id === "design-innovation";
 
@@ -112,12 +55,12 @@ export function Journey({
     if (!autoplay) return;
     const id = window.setInterval(() => {
       setStudioMode((cur) => {
-        const idx = DESIGN_SERVICES.findIndex((s) => s.mode === cur);
-        return DESIGN_SERVICES[(idx + 1) % DESIGN_SERVICES.length].mode;
+        const idx = services.findIndex((s) => s.mode === cur);
+        return services[(idx + 1) % services.length].mode;
       });
     }, STUDIO_AUTOPLAY_MS);
     return () => window.clearInterval(id);
-  }, [autoplay]);
+  }, [autoplay, services]);
 
   useGSAP(
     () => {
@@ -134,7 +77,7 @@ export function Journey({
 
         const tl = gsap.timeline({
           onUpdate: () => {
-            const idx = Math.min(STAGES.length - 1, Math.floor(tl.time() + 0.15));
+            const idx = Math.min(stages.length - 1, Math.floor(tl.time() + 0.15));
             onStageChange(idx);
           },
           scrollTrigger: {
@@ -152,11 +95,11 @@ export function Journey({
         tl.addLabel("stage0", 0);
         tl.to(
           ".journey-rail-fill",
-          { scaleX: 1, ease: "none", duration: STAGES.length },
+          { scaleX: 1, ease: "none", duration: stages.length },
           0,
         );
 
-        for (let i = 0; i < STAGES.length - 1; i++) {
+        for (let i = 0; i < stages.length - 1; i++) {
           const tOut = i + 0.55;
           const tIn = i + 0.72;
           tl.to(
@@ -182,7 +125,7 @@ export function Journey({
             .addLabel(`stage${i + 1}`, i + 1.15);
         }
 
-        tl.to({}, { duration: 0.25 }, STAGES.length);
+        tl.to({}, { duration: 0.25 }, stages.length);
         ScrollTrigger.refresh();
       });
 
@@ -200,14 +143,14 @@ export function Journey({
     >
       <div className="journey-stage mx-auto flex w-full max-w-[1400px] flex-col px-5 pt-4 pb-36 md:px-[5%] md:pb-6 md:motion-safe:[@media(min-height:600px)]:min-h-svh md:motion-safe:[@media(min-height:600px)]:pt-28 [@media(max-height:710px)]:md:pb-3">
         <div className="grid grid-cols-3 gap-x-2 border-b border-border md:grid-cols-6">
-          {STAGES.map((stage, idx) => {
-            const Icon = stage.icon;
+          {stages.map((stage, idx) => {
+            const Icon = stageIcons[idx];
             return (
               <button
-                key={stage.num}
+                key={stage.id}
                 type="button"
                 onClick={() => onSelectStage(idx)}
-                aria-label={`${stage.num} ${stage.title}`}
+                aria-label={`${String(idx + 1).padStart(2, "0")} ${stage.title}`}
                 aria-pressed={idx === activeStep}
                 className="focus-ring flex min-h-11 items-center justify-center gap-2 border-b-2 border-transparent py-1 text-xs font-semibold text-muted transition-colors hover:text-chrome aria-pressed:border-brand aria-pressed:text-brand md:min-h-12 md:py-2 xl:text-sm [@media(max-height:740px)]:md:min-h-10"
               >
@@ -225,13 +168,13 @@ export function Journey({
               activeStage.id === "about-dojo" ? "aspect-[725/425]" : "aspect-[7/2]"
             }`}
           >
-            {STAGES.map((stage, idx) => (
+            {stages.map((stage, idx) => (
               <div
                 key={stage.id}
                 className={`journey-visual absolute inset-0 overflow-hidden ${idx === activeStep ? "" : "invisible"}`}
               >
                 {stage.id === "design-innovation" ? (
-                  DESIGN_SERVICES.map((svc) => {
+                  services.map((svc) => {
                     const isSlideActive = studioMode === svc.mode;
                     return (
                       <NextImage
@@ -273,7 +216,7 @@ export function Journey({
             </button>
           </div>
           <div className="grid items-start">
-            {STAGES.map((stage, idx) => (
+            {stages.map((stage, idx) => (
               <div
                 key={stage.id}
                 className={`journey-copy col-start-1 row-start-1 grid gap-3 md:grid-cols-[34%_1fr] md:gap-6 lg:grid-cols-[39%_1fr] lg:gap-10 ${idx === activeStep ? "" : "invisible"}`}
@@ -284,6 +227,7 @@ export function Journey({
                   </h2>
                   {stage.id === "design-innovation" && (
                     <DesignStudioPanel
+                      services={services}
                       mode={studioMode}
                       autoplay={autoplay}
                       onSelectMode={(m) => {
@@ -312,9 +256,9 @@ export function Journey({
                   )}
                 </div>
                 <div className="text-sm/5 text-foreground md:pr-28 xl:text-base/6 [@media(max-height:740px)]:text-sm/5">
-                  {"lede" in stage && <p className="mb-1 font-bold">{stage.lede}</p>}
+                  {stage.lede && <p className="mb-1 font-bold">{stage.lede}</p>}
                   <p>{stage.id === "design-innovation" ? service.blurb : stage.body}</p>
-                  {"sectionTitle" in stage && (
+                  {stage.sectionTitle && (
                     <>
                       <h3 className="mt-2 font-bold">{stage.sectionTitle}</h3>
                       <p>{stage.sectionBody}</p>

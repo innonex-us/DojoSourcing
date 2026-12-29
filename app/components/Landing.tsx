@@ -1,5 +1,7 @@
 "use client";
 
+import type { SiteContent } from "../lib/content";
+
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -29,8 +31,10 @@ gsap.registerPlugin(
 );
 
 export function Landing({
+  content,
   seoSlot,
 }: {
+  content: SiteContent;
   seoSlot?: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
@@ -234,27 +238,31 @@ export function Landing({
 
       <Header activeSection={SUB_NAV[activeStep].id} mode="home" onNavigate={navigateTo} />
       <main>
-        <Hero onEnterDojo={() => navigateTo(SUB_NAV[0].id)} />
+        <Hero content={content.home.hero} onEnterDojo={() => navigateTo(SUB_NAV[0].id)} />
         <Journey
+          stages={content.stages}
+          services={content.services}
           activeStep={activeStep}
           onStageChange={setActiveStep}
           onSelectStage={selectStage}
         />
-        <Experience />
+        <Experience content={content.home.experience} />
         <Estimator
+          content={content.home.estimator}
           onLockEstimate={(payload) => {
             setEstimatePrefill(payload);
             navigateTo("#contact");
           }}
         />
-        <Accordion />
+        <Accordion title={content.home.faq.title} faqs={content.faqs} />
         <Contact
+          content={content.home.contact}
           key={estimatePrefill?.summary ?? "default"}
           estimatePrefill={estimatePrefill}
         />
         {seoSlot}
       </main>
-      <Footer />
+      <Footer content={content.home.footer} email={content.home.contact.email} />
       <Fabs
         theme={theme}
         accent={accent}

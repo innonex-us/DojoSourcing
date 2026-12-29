@@ -1,4 +1,4 @@
-import { faqs, expertise, projects } from "../components/data";
+import type { SiteContent } from "./content";
 import { SERVICES, SITE, SITE_URL } from "./site";
 
 type JsonLd = Record<string, unknown>;
@@ -10,7 +10,10 @@ function withContext(data: JsonLd | { "@graph": JsonLd[] }): JsonLd {
   };
 }
 
-export function organizationSchema(): JsonLd {
+export function organizationSchema(
+  email: string,
+  description: string = SITE.description,
+): JsonLd {
   return {
     "@type": ["Organization", "ProfessionalService"],
     "@id": `${SITE_URL}/#organization`,
@@ -22,8 +25,8 @@ export function organizationSchema(): JsonLd {
       url: SITE.logo,
     },
     image: SITE.ogImage,
-    email: SITE.email,
-    description: SITE.description,
+    email,
+    description,
     slogan: SITE.tagline,
     foundingLocation: {
       "@type": "Place",
@@ -45,7 +48,7 @@ export function organizationSchema(): JsonLd {
       {
         "@type": "ContactPoint",
         contactType: "sales",
-        email: SITE.email,
+        email,
         availableLanguage: ["English"],
         areaServed: "Worldwide",
       },
@@ -70,13 +73,13 @@ export function organizationSchema(): JsonLd {
   };
 }
 
-export function websiteSchema(): JsonLd {
+export function websiteSchema(description: string = SITE.description): JsonLd {
   return {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     url: SITE_URL,
     name: SITE.name,
-    description: SITE.description,
+    description,
     inLanguage: SITE.language,
     publisher: { "@id": `${SITE_URL}/#organization` },
     about: { "@id": `${SITE_URL}/#organization` },
@@ -123,7 +126,7 @@ export function breadcrumbSchema(
   };
 }
 
-export function faqSchema(): JsonLd {
+export function faqSchema(faqs: SiteContent["faqs"]): JsonLd {
   return {
     "@type": "FAQPage",
     "@id": `${SITE_URL}/#faq`,
@@ -140,7 +143,7 @@ export function faqSchema(): JsonLd {
   };
 }
 
-export function serviceListSchema(): JsonLd {
+export function serviceListSchema(expertise: SiteContent["expertise"]): JsonLd {
   return {
     "@type": "ItemList",
     "@id": `${SITE_URL}/#services`,
@@ -159,7 +162,7 @@ export function serviceListSchema(): JsonLd {
   };
 }
 
-export function showcaseItemListSchema(): JsonLd {
+export function showcaseItemListSchema(projects: SiteContent["projects"]): JsonLd {
   return {
     "@type": "ItemList",
     "@id": `${SITE_URL}/showcase#products`,
@@ -192,40 +195,39 @@ export function showcaseItemListSchema(): JsonLd {
   };
 }
 
-export function homeGraph(): JsonLd {
+export function homeGraph(content: SiteContent): JsonLd {
   return withContext({
     "@graph": [
-      organizationSchema(),
-      websiteSchema(),
+      organizationSchema(content.home.contact.email, content.home.overview.body),
+      websiteSchema(content.home.overview.body),
       webPageSchema({
         path: "/",
-        title: `${SITE.name} — Apparel Design, Factory Manufacturing & Global Shipment`,
-        description: SITE.description,
+        title: content.home.hero.title,
+        description: content.home.overview.body,
       }),
       breadcrumbSchema([{ name: "Home", path: "/" }]),
-      faqSchema(),
-      serviceListSchema(),
+      faqSchema(content.faqs),
+      serviceListSchema(content.expertise),
     ],
   });
 }
 
-export function showcaseGraph(): JsonLd {
+export function showcaseGraph(content: SiteContent): JsonLd {
   return withContext({
     "@graph": [
-      organizationSchema(),
-      websiteSchema(),
+      organizationSchema(content.home.contact.email, content.home.overview.body),
+      websiteSchema(content.home.overview.body),
       webPageSchema({
         path: "/showcase",
-        title: "Product Showcase & Apparel Capabilities",
-        description:
-          "Browse finished apparel builds, MOQ specs, and end-to-end sourcing capabilities from Dojo Design & Sourcing.",
+        title: content.showcase.title,
+        description: content.showcase.body,
       }),
       breadcrumbSchema([
         { name: "Home", path: "/" },
         { name: "Showcase", path: "/showcase" },
       ]),
-      showcaseItemListSchema(),
-      serviceListSchema(),
+      showcaseItemListSchema(content.projects),
+      serviceListSchema(content.expertise),
     ],
   });
 }

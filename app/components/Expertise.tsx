@@ -1,5 +1,7 @@
 "use client";
 
+import type { SiteContent } from "../lib/content";
+
 import Image from "next/image";
 import { useRef, useState } from "react";
 import {
@@ -14,13 +16,13 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Flip } from "gsap/Flip";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
-import { expertise, expertiseMedia } from "./data";
+
 
 gsap.registerPlugin(useGSAP, Flip, ScrollToPlugin);
 
 const EXPERTISE_ICONS = [PenTool, Factory, PackageCheck, Truck, Ship] as const;
 
-export function Expertise() {
+export function Expertise({ expertise, title }: { expertise: SiteContent["expertise"]; title: string }) {
   const sectionRef = useRef<HTMLElement>(null);
   const tabFlipRef = useRef<Flip.FlipState | null>(null);
   const [active, setActive] = useState(0);
@@ -67,9 +69,7 @@ export function Expertise() {
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-brand">
               • The Craft
             </p>
-            <h2 className="mt-3 text-3xl font-semibold uppercase tracking-wide text-chrome md:text-5xl">
-              Areas of Expertise
-            </h2>
+            <h2 className="mt-3 text-3xl font-semibold uppercase tracking-wide text-chrome md:text-5xl">{title}</h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted">
             Five integrated stages taking your clothing brand from tech pack to
@@ -113,7 +113,7 @@ export function Expertise() {
         <div className="mt-16 space-y-24 md:space-y-32">
           {expertise.map((item, i) => {
             const reversed = i % 2 === 1;
-            const mediaSrc = expertiseMedia[i] ?? "/images/project-atelier.jpg";
+            const mediaSrc = item.image;
             return (
               <article
                 key={item.id}
@@ -129,6 +129,7 @@ export function Expertise() {
                   <div className="group relative aspect-[4/3] overflow-hidden border border-border bg-surface-deep">
                     <Image
                       src={mediaSrc}
+                      unoptimized={mediaSrc.startsWith("/api/")}
                       alt={item.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"

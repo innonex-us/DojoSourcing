@@ -1,7 +1,8 @@
 "use client";
 
 import { ClipboardList, Palette, Presentation, Ruler, ScanLine, type LucideIcon } from "lucide-react";
-import { DESIGN_SERVICES, type DesignMode } from "./designStudioData";
+import type { DesignMode } from "./designStudioData";
+import type { SiteContent } from "../lib/content";
 
 const SERVICE_ICONS: Record<DesignMode, LucideIcon> = {
   techpack: ClipboardList,
@@ -14,10 +15,12 @@ const SERVICE_ICONS: Record<DesignMode, LucideIcon> = {
 export const STUDIO_AUTOPLAY_MS = 7000;
 
 export function DesignStudioPanel({
+  services,
   mode,
   autoplay,
   onSelectMode,
 }: {
+  services: SiteContent["services"];
   mode: DesignMode;
   autoplay: boolean;
   onSelectMode: (mode: DesignMode) => void;
@@ -29,7 +32,7 @@ export function DesignStudioPanel({
         aria-label="Design and innovation services"
         className="flex flex-wrap gap-x-3 gap-y-1 lg:gap-x-4"
       >
-        {DESIGN_SERVICES.map((s) => {
+        {services.map((s) => {
           const Icon = SERVICE_ICONS[s.mode];
           const on = s.mode === mode;
           return (

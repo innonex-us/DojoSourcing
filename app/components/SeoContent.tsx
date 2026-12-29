@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Mail } from "lucide-react";
-import { expertise, faqs, projects } from "./data";
+import type { SiteContent } from "../lib/content";
 import { SERVICES, SITE } from "../lib/site";
 
 /**
  * Server-rendered, indexable editorial overview for crawlers, AI agents, and visitors.
  */
-export function HomeSeoContent() {
+export function HomeSeoContent({ home, faqs }: SiteContent) {
   return (
     <section
       id="company-overview"
@@ -23,16 +23,8 @@ export function HomeSeoContent() {
             <h2
               id="company-overview-heading"
               className="mt-4 text-3xl font-extrabold uppercase leading-[1.06] tracking-wide text-chrome md:text-5xl"
-            >
-              {SITE.name}
-            </h2>
-            <p className="mt-5 text-sm leading-relaxed text-foreground/85 md:text-base">
-              {SITE.description} Based in {SITE.foundingLocation}, we partner
-              with clothing brands and retailers worldwide — uniting design,
-              product development, sourcing, production follow-up, quality
-              assurance, and factory-to-warehouse logistics under one
-              accountable team.
-            </p>
+            >{home.overview.title}</h2>
+            <p className="mt-5 text-sm leading-relaxed text-foreground/85 md:text-base">{home.overview.body}</p>
 
             {/* Key Studio Pillars */}
             <div className="mt-8 grid grid-cols-3 gap-4 border-y border-border py-5">
@@ -74,12 +66,12 @@ export function HomeSeoContent() {
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
             <a
-              href={`mailto:${SITE.email}`}
+              href={`mailto:${home.contact.email}`}
               data-cursor="magnet"
               className="focus-ring inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-chrome transition-colors hover:border-brand hover:text-brand"
             >
               <Mail className="h-3.5 w-3.5 text-brand" aria-hidden />
-              <span>{SITE.email}</span>
+              <span>{home.contact.email}</span>
             </a>
           </div>
         </div>
@@ -125,9 +117,9 @@ export function HomeSeoContent() {
               Supply-Chain Guarantees
             </h3>
             <dl className="mt-4 grid gap-4 sm:grid-cols-2">
-              {faqs.map((faq) => (
+              {faqs.map((faq, i) => (
                 <div
-                  key={faq.num}
+                  key={i}
                   className="border border-border/80 bg-surface/60 p-4"
                 >
                   <dt className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-chrome">
@@ -150,7 +142,7 @@ export function HomeSeoContent() {
   );
 }
 
-export function ShowcaseSeoContent() {
+export function ShowcaseSeoContent({ expertise, projects }: SiteContent) {
   return (
     <section
       id="showcase-overview"
@@ -177,7 +169,7 @@ export function ShowcaseSeoContent() {
             </h3>
             <ul className="mt-4 space-y-3">
               {projects.map((project) => (
-                <li key={project.title} className="text-sm leading-relaxed text-muted">
+                <li key={project.id} className="text-sm leading-relaxed text-muted">
                   <span className="font-semibold text-chrome">
                     {project.title}
                   </span>

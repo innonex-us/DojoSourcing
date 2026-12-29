@@ -24,12 +24,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: ["/", "/llms.txt", "/llms-full.txt", "/humans.txt"],
-        disallow: ["/api/"],
+        disallow: ["/api/", "/admin"],
       },
       {
         userAgent: [...AI_BOTS],
         allow: ["/", "/llms.txt", "/llms-full.txt", "/showcase"],
-        disallow: ["/api/"],
+        disallow: ["/api/", "/admin"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { publicContent } from "./lib/storage";
 import type { Metadata } from "next";
 import { Landing } from "./components/Landing";
 import { HomeSeoContent } from "./components/SeoContent";
@@ -5,34 +8,46 @@ import { JsonLd } from "./components/JsonLd";
 import { SITE } from "./lib/site";
 import { homeGraph } from "./lib/structured-data";
 
-export const metadata: Metadata = {
-  title: {
-    absolute:
-      "Dojo Design & Sourcing — Apparel Design, Factory Manufacturing & Global Shipment",
-  },
-  description: SITE.description,
-  alternates: {
-    canonical: "/",
-    types: {
-      "text/plain": [
-        { url: "/llms.txt", title: "LLM summary" },
-        { url: "/llms-full.txt", title: "LLM full context" },
-      ],
-    },
-  },
-  openGraph: {
-    url: "/",
-    title:
-      "Dojo Design & Sourcing — End-to-End Apparel Design, Manufacturing & Global Shipment",
-    description: SITE.description,
-  },
-};
+function excerpt(value: string) {
+  const normalized = value.replace(/\s+/g, " ").trim();
+  return normalized.length > 300 ? `${normalized.slice(0, 297).trimEnd()}...` : normalized;
+}
 
-export default function Home() {
+export async function generateMetadata(): Promise<Metadata> {
+  await connection();
+  const content = await publicContent();
+  const title = `${content.home.hero.title} | ${SITE.name}`;
+  const description = excerpt(content.home.overview.body);
+
+  return {
+    title: { absolute: title },
+    description,
+    alternates: {
+      canonical: "/",
+      types: {
+        "text/plain": [
+          { url: "/llms.txt", title: "LLM summary" },
+          { url: "/llms-full.txt", title: "LLM full context" },
+        ],
+      },
+    },
+    openGraph: { url: "/", title, description },
+    twitter: { title, description },
+    other: { "ai:summary": description },
+  };
+}
+
+async function HomeContent() {
+  await connection();
+  const content = await publicContent();
   return (
     <>
-      <JsonLd data={homeGraph()} />
-      <Landing seoSlot={<HomeSeoContent />} />
+      <JsonLd data={homeGraph(content)} />
+      <Landing content={content} seoSlot={<HomeSeoContent {...content} />} />
     </>
   );
+}
+
+export default function Home() {
+  return <Suspense><HomeContent /></Suspense>;
 }

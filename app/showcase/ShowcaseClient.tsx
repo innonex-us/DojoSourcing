@@ -1,5 +1,7 @@
 "use client";
 
+import type { SiteContent } from "../lib/content";
+
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import gsap from "gsap";
@@ -18,7 +20,7 @@ import { useTheme } from "../components/useTheme";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollToPlugin, SplitText);
 
-export function ShowcaseClient({ seoSlot }: { seoSlot?: ReactNode }) {
+export function ShowcaseClient({ content, seoSlot }: { content: SiteContent; seoSlot?: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const { theme, accent, setTheme, setAccent } = useTheme();
 
@@ -109,19 +111,11 @@ export function ShowcaseClient({ seoSlot }: { seoSlot?: ReactNode }) {
 
       <main className="pt-28">
         <section className="mx-auto max-w-[1400px] px-5 pb-14 md:px-8">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.3em] text-brand">
-            • Product Showcase &amp; Capabilities
-          </p>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.3em] text-brand">{content.showcase.eyebrow}</p>
           <div className="mt-4 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <h1 className="showcase-hero-title max-w-3xl text-4xl font-extrabold uppercase leading-[1.02] tracking-wide text-chrome md:text-6xl">
-                Garments, Factories &amp; Global Freight.
-              </h1>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted md:text-base">
-                Browse finished builds, filter by production stage, and explore
-                our five integrated apparel capabilities from tech pack to port
-                delivery.
-              </p>
+              <h1 className="showcase-hero-title max-w-3xl text-4xl font-extrabold uppercase leading-[1.02] tracking-wide text-chrome md:text-6xl">{content.showcase.title}</h1>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted md:text-base">{content.showcase.body}</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -142,13 +136,13 @@ export function ShowcaseClient({ seoSlot }: { seoSlot?: ReactNode }) {
           </div>
         </section>
 
-        <Projects />
-        <Expertise />
-        <Contact />
+        <Projects projects={content.projects} title={content.showcase.projectsTitle} />
+        <Expertise expertise={content.expertise} title={content.showcase.expertiseTitle} />
+        <Contact content={content.home.contact} />
         {seoSlot}
       </main>
 
-      <Footer />
+      <Footer content={content.home.footer} email={content.home.contact.email} />
       <Fabs
         theme={theme}
         accent={accent}

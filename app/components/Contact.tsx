@@ -1,5 +1,7 @@
 "use client";
 
+import type { SiteContent } from "../lib/content";
+
 import { FormEvent, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -56,8 +58,10 @@ const SOCIAL_LINKS = [
 ] as const;
 
 export function Contact({
+  content,
   estimatePrefill,
 }: {
+  content: SiteContent["home"]["contact"];
   estimatePrefill?: EstimatePayload | null;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -170,27 +174,25 @@ export function Contact({
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-brand">
               • Connect With Us!
             </p>
-            <h2 className="mt-4 text-3xl font-bold uppercase leading-[1.08] tracking-wide text-chrome md:text-5xl">
-              Turn your vision into shipped apparel.
-            </h2>
+            <h2 className="mt-4 text-3xl font-bold uppercase leading-[1.08] tracking-wide text-chrome md:text-5xl">{content.title}</h2>
 
             <div className="my-8 h-px w-full bg-border" />
 
             <div className="space-y-4">
               <a
-                href="mailto:sourcing@dojosourcing.com"
+                href={`mailto:${content.email}`}
                 className="focus-ring group flex items-center gap-4 text-sm text-foreground/85 transition-colors hover:text-brand"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-brand transition-colors group-hover:border-brand">
                   <Mail className="h-4 w-4" aria-hidden />
                 </span>
-                <span>sourcing@dojosourcing.com</span>
+                <span>{content.email}</span>
               </a>
               <div className="flex items-center gap-4 text-sm text-foreground/85">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-brand">
                   <Globe className="h-4 w-4" aria-hidden />
                 </span>
-                <span>Design · Factory · Truck · Global Freight</span>
+                <span>{content.body}</span>
               </div>
             </div>
           </div>
@@ -211,9 +213,7 @@ export function Contact({
 
         {/* Right Column: Quote Form + Tech-Pack Upload */}
         <div className="lg:col-span-7">
-          <p className="text-2xl font-bold uppercase tracking-wide text-brand md:text-4xl">
-            Let&apos;s Discuss.
-          </p>
+          <p className="text-2xl font-bold uppercase tracking-wide text-brand md:text-4xl">{content.formTitle}</p>
 
           {receipt ? (
             <div

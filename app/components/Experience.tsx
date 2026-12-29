@@ -1,5 +1,7 @@
 "use client";
 
+import type { SiteContent } from "../lib/content";
+
 import Image from "next/image";
 
 const BRAND_LOGOS = [
@@ -13,7 +15,7 @@ const BRAND_LOGOS = [
   { name: "CRESTLINE RETAIL", mark: "crest", bg: "#0d162c", fg: "#e6ecf5", accent: "#2563eb" },
 ] as const;
 
-export function Experience() {
+export function Experience({ content }: { content: SiteContent["home"]["experience"] }) {
   const rowOne = [...BRAND_LOGOS, ...BRAND_LOGOS];
   const rowTwo = [...BRAND_LOGOS.slice().reverse(), ...BRAND_LOGOS.slice().reverse()];
 
@@ -31,19 +33,11 @@ export function Experience() {
             height={20}
             className="rounded-full"
           />
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#0f2347]">
-            Dojo Design & Sourcing Network
-          </span>
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#0f2347]">{content.eyebrow}</span>
         </div>
 
-        <h2 className="mt-4 text-3xl font-semibold uppercase leading-tight tracking-wide text-chrome md:text-5xl">
-          Experienced With Apparel Brands Worldwide
-        </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-foreground/80 md:text-base">
-          Our team has worked with emerging streetwear labels, established
-          apparel brands, and international retailers across design, product
-          development, sourcing, and production.
-        </p>
+        <h2 className="mt-4 text-3xl font-semibold uppercase leading-tight tracking-wide text-chrome md:text-5xl">{content.title}</h2>
+        <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-foreground/80 md:text-base">{content.body}</p>
       </div>
 
       {/* Velocity-Reactive Dual Brand-Logo Marquee */}

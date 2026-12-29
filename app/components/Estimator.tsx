@@ -1,5 +1,7 @@
 "use client";
 
+import type { SiteContent } from "../lib/content";
+
 import { useMemo, useRef, useState } from "react";
 import { ArrowDown, Clock, Layers, Plane, Ship, Shirt } from "lucide-react";
 import gsap from "gsap";
@@ -27,9 +29,11 @@ export type EstimatePayload = {
 };
 
 export function Estimator({
+  content,
   selectedColorway = DEFAULT_COLORWAY_LABEL,
   onLockEstimate,
 }: {
+  content: SiteContent["home"]["estimator"];
   selectedColorway?: string;
   onLockEstimate?: (payload: EstimatePayload) => void;
 }) {
@@ -113,14 +117,9 @@ export function Estimator({
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.3em] text-brand">
               • Run Planner
             </p>
-            <h2 className="mt-3 text-3xl font-bold uppercase tracking-wide text-chrome md:text-5xl">
-              Estimate Your Production Run
-            </h2>
+            <h2 className="mt-3 text-3xl font-bold uppercase tracking-wide text-chrome md:text-5xl">{content.title}</h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-muted">
-            Configure garment type, batch quantity, and freight mode to preview
-            your end-to-end timeline from tech pack to warehouse arrival.
-          </p>
+          <p className="max-w-md text-sm leading-relaxed text-muted">{content.body}</p>
         </div>
 
         <div className="grid gap-10 lg:grid-cols-12">

@@ -1,7 +1,8 @@
+import type { SiteContent } from "../lib/content";
 import Image from "next/image";
 import Link from "next/link";
 
-export function Footer() {
+export function Footer({ content, email }: { content: SiteContent["home"]["footer"]; email: string }) {
   return (
     <footer className="border-t border-border px-5 py-16 md:px-8">
       <div className="mx-auto grid max-w-[1400px] gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -13,11 +14,7 @@ export function Footer() {
             height={169}
             className="dojo-wordmark h-12 w-auto"
           />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-            End-to-end apparel sourcing and global logistics for clothing brands
-            — from 3D garment design and tech packs to factory production,
-            cargo trucking, and ocean freight.
-          </p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">{content.body}</p>
         </div>
 
         <div>
@@ -50,10 +47,10 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm text-muted">
             <li>
               <a
-                href="mailto:sourcing@dojosourcing.com"
+                href={`mailto:${email}`}
                 className="focus-ring transition-colors hover:text-chrome"
               >
-                sourcing@dojosourcing.com
+                {email}
               </a>
             </li>
             <li>
