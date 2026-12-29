@@ -25,11 +25,11 @@ export function Experience() {
       <div className="mx-auto max-w-[900px] px-5 text-center md:px-8">
         <div className="mx-auto mb-5 inline-flex items-center gap-2.5 rounded-full border border-border bg-white px-3.5 py-1.5 shadow-sm">
           <Image
-            src="/dojo-crane-mark.png"
-            alt="Dojo Design & Sourcing mark"
-            width={22}
-            height={22}
-            className="h-5 w-5 object-contain"
+            src="/favicon.svg"
+            alt=""
+            width={20}
+            height={20}
+            className="rounded-full"
           />
           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#0f2347]">
             Dojo Design & Sourcing Network

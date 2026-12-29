@@ -42,11 +42,8 @@ export const metadata: Metadata = {
     telephone: false,
   },
   icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/dojo-crane-mark.png", type: "image/png" },
-    ],
-    apple: "/dojo-crane-mark.png",
+    icon: { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    apple: "/icon.png",
   },
   alternates: {
     canonical: "/",

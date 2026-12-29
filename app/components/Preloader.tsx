@@ -145,16 +145,14 @@ export function Preloader() {
             />
           </svg>
 
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white p-2.5 shadow-lg">
-            <Image
-              src="/dojo-crane-mark.png"
-              alt="Dojo Design & Sourcing emblem"
-              width={40}
-              height={40}
-              className="h-10 w-10 object-contain"
-              priority
-            />
-          </span>
+          <Image
+            src="/favicon.svg"
+            alt=""
+            width={64}
+            height={64}
+            className="rounded-full shadow-lg"
+            priority
+          />
         </div>
 
         <p className="preloader-title mt-7 text-center text-base font-extrabold uppercase tracking-[0.18em] text-white sm:text-2xl sm:tracking-[0.28em]">

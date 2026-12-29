@@ -104,7 +104,7 @@ export function Estimator({
     <section
       id="estimator"
       ref={sectionRef}
-      className="estimator grid-bg relative border-t border-border px-5 py-24 md:px-8 md:py-28"
+      className="estimator grid-bg relative scroll-mt-28 border-t border-border px-5 py-24 md:px-8 md:py-28"
       aria-label="Production & Freight Estimator"
     >
       <div className="mx-auto max-w-[1400px]">

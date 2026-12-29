@@ -161,7 +161,7 @@ export function Contact({
     <section
       id="contact"
       ref={sectionRef}
-      className="contact relative border-t border-border px-5 py-24 md:px-8 md:py-32"
+      className="contact relative scroll-mt-28 border-t border-border px-5 py-24 md:px-8 md:py-32"
     >
       <div className="mx-auto grid max-w-[1400px] gap-14 lg:grid-cols-12 lg:gap-16">
         {/* Left Column: Studio Positioning & Direct Contact */}

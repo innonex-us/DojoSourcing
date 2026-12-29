@@ -6,20 +6,13 @@ export function Footer() {
     <footer className="border-t border-border px-5 py-16 md:px-8">
       <div className="mx-auto grid max-w-[1400px] gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white p-1.5 shadow-sm ring-1 ring-black/10">
-              <Image
-                src="/dojo-crane-mark.png"
-                alt="Dojo Design & Sourcing logo"
-                width={24}
-                height={24}
-                className="h-6 w-6 shrink-0 object-contain"
-              />
-            </span>
-            <p className="text-lg font-extrabold uppercase tracking-[0.18em] text-chrome">
-              Dojo Design <span className="text-brand">&amp; Sourcing</span>
-            </p>
-          </div>
+          <Image
+            src="/logo.svg"
+            alt="Dojo Design & Sourcing"
+            width={595}
+            height={169}
+            className="dojo-wordmark h-12 w-auto"
+          />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
             End-to-end apparel sourcing and global logistics for clothing brands
             — from 3D garment design and tech packs to factory production,
@@ -77,14 +70,6 @@ export function Footer() {
               <Link href="/#about-dojo" className="focus-ring transition-colors hover:text-chrome">
                 About Dojo
               </Link>
-            </li>
-            <li>
-              <a
-                href="/llms.txt"
-                className="focus-ring transition-colors hover:text-chrome"
-              >
-                AI / LLM summary
-              </a>
             </li>
           </ul>
         </div>

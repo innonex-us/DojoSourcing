@@ -11,7 +11,7 @@ export function Hero({
   return (
     <section
       id="top"
-      className="hero relative flex h-svh min-h-[680px] items-center justify-center overflow-hidden bg-[#091122] px-5 pt-20 md:px-8"
+      className="hero relative mt-28 flex h-[calc(100svh-112px)] min-h-[560px] items-center justify-center overflow-hidden bg-[#091122] px-5 md:px-8"
       aria-label="Hero"
     >
       {/* Atmospheric Video Backdrop (vividly visible) */}

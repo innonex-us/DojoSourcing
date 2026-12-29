@@ -13,22 +13,6 @@ const SERVICE_ICONS: Record<DesignMode, LucideIcon> = {
 
 export const STUDIO_AUTOPLAY_MS = 7000;
 
-const MODE_DESCRIPTIONS: Partial<Record<DesignMode, string>> = {
-  techpack:
-    "DOJO develops garment concepts from your brief, defining silhouettes, colorways, and functional details. We create CAD flats showing the front, back, and interior of each garment, along with detailed construction drawings for pockets, seams, closures, and other key features. Once the design is approved, we prepare a production-ready tech pack that includes measurement specifications, tolerances, a bill of materials (BOM), and construction instructions to guide factory costing, sampling, fit reviews, and bulk production.",
-  bom: "Develop placement prints, all-over repeat patterns, and garment graphics, along with branding artwork for labels, trims, and embellishments.",
-  sampling:
-    "DOJO turns your CAD flats and garment specifications into realistic 3D samples that show silhouette, proportions, fabric drape, and construction details. View the garment from the front, back, and side, and compare colorways, fabric textures, print placements, and trims on the same design. We create presentation-ready renders for collection reviews, buyer meetings, and factory communication, helping you refine design details before physical sampling.",
-  development:
-    "DOJO takes your apparel design from concept to an approved pre-production sample. We source fabrics and trims to meet your performance, cost, and lead-time requirements, then work with factories to develop prototypes and fit samples. At each sample round, we review fit, measurements, garment construction, and workmanship, document corrections, and update the tech pack and bill of materials (BOM). The approved sample and final specifications give the factory a clear reference for bulk production.",
-  presentation:
-    "DOJO creates line sheets, colorway boards, and buyer-ready decks that make it easy to review your collection and compare styles. We combine garment visuals with style numbers, fabric details, available colorways, and key design features. From a single product to a full seasonal range, we tailor each presentation to your brand and the needs of buyer meetings, range reviews, or sales appointments.",
-};
-
-/**
- * Stage 01 left-hand panel: the five design services as tabs.
- * Active modes with copy show a description beneath the tabs.
- */
 export function DesignStudioPanel({
   mode,
   autoplay,
@@ -38,14 +22,14 @@ export function DesignStudioPanel({
   autoplay: boolean;
   onSelectMode: (mode: DesignMode) => void;
 }) {
-  const description = MODE_DESCRIPTIONS[mode];
+  const description = DESIGN_SERVICES.find((service) => service.mode === mode)?.blurb;
 
   return (
-    <div className="pointer-events-auto mt-3 sm:mt-5">
+    <div className="pointer-events-auto mt-3 md:mt-4">
       <div
         role="tablist"
         aria-label="Design and innovation services"
-        className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+        className="flex flex-wrap gap-1.5"
       >
         {DESIGN_SERVICES.map((s) => {
           const Icon = SERVICE_ICONS[s.mode];
@@ -58,27 +42,19 @@ export function DesignStudioPanel({
               aria-selected={on}
               onClick={() => onSelectMode(s.mode)}
               data-cursor="magnet"
-              className={`focus-ring group relative flex min-w-[128px] shrink-0 snap-start flex-col items-center gap-1.5 overflow-hidden rounded-xl border px-3 pb-2.5 pt-2.5 text-[10px] font-bold uppercase tracking-[0.14em] transition-[color,background-color,border-color,box-shadow,transform] duration-200 sm:min-w-[118px] sm:flex-1 ${
+              className={`focus-ring relative flex min-h-10 [@media(max-height:710px)]:min-h-8 items-center justify-center gap-1.5 overflow-hidden border px-2.5 text-xs font-semibold transition-colors ${
                 on
-                  ? "border-white bg-white text-brand shadow-[0_10px_24px_rgba(255,255,255,0.18)]"
-                  : "border-brand/80 bg-brand text-white shadow-[0_8px_20px_rgba(220,38,38,0.22)] hover:-translate-y-0.5 hover:bg-brand/90"
+                  ? "border-chrome bg-chrome text-background"
+                  : "border-border bg-background text-foreground hover:border-brand"
               }`}
             >
-              <span
-                className={`flex h-7 w-7 items-center justify-center rounded-full border transition-colors duration-200 ${
-                  on
-                    ? "border-brand/25 bg-brand/10 text-brand"
-                    : "border-white/35 bg-white/15 text-white"
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" aria-hidden />
-              </span>
-              <span className="whitespace-nowrap leading-tight">{s.label}</span>
+              <Icon className="h-4 w-4 shrink-0" aria-hidden />
+              <span>{s.label}</span>
               {on && autoplay ? (
                 <span
                   key={`${s.mode}-timer`}
                   aria-hidden
-                  className="studio-progress-bar pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-brand"
+                  className="pointer-events-none motion-safe:animate-[studio-progress_linear_forwards] absolute inset-x-0 bottom-0 h-[3px] origin-left bg-brand"
                   style={{ animationDuration: `${STUDIO_AUTOPLAY_MS}ms` }}
                 />
               ) : null}
@@ -88,7 +64,7 @@ export function DesignStudioPanel({
       </div>
 
       {description ? (
-        <p className="mt-3 text-sm leading-relaxed text-foreground/85 sm:mt-4 sm:text-base">
+        <p className="mt-3 text-sm/5 text-foreground md:mt-4 md:leading-relaxed xl:text-base [@media(max-height:710px)]:text-sm/5">
           {description}
         </p>
       ) : null}

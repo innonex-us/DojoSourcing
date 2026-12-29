@@ -2,7 +2,7 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 
-export type ThemeMode = "dark" | "light";
+export type ThemeMode = "light" | "dark";
 export type AccentMode = "red" | "blue";
 
 export type ThemePreferences = {
@@ -10,19 +10,19 @@ export type ThemePreferences = {
   accent: AccentMode;
 };
 
-const STORAGE_THEME = "dojo-sourcing-theme";
-const STORAGE_ACCENT = "dojo-sourcing-accent";
+const STORAGE_THEME = "dojo-sourcing-theme-v2";
+const STORAGE_ACCENT = "dojo-sourcing-accent-v2";
 const listeners = new Set<() => void>();
 
-let cachedSnapshot: ThemePreferences = { theme: "dark", accent: "red" };
+let cachedSnapshot: ThemePreferences = { theme: "light", accent: "red" };
 
 function readSnapshot(): ThemePreferences {
   if (typeof document === "undefined") return cachedSnapshot;
 
   let theme: ThemeMode =
-    document.documentElement.getAttribute("data-theme") === "light"
-      ? "light"
-      : "dark";
+    document.documentElement.getAttribute("data-theme") === "dark"
+      ? "dark"
+      : "light";
   let accent: AccentMode =
     document.documentElement.getAttribute("data-accent") === "blue"
       ? "blue"
@@ -30,10 +30,10 @@ function readSnapshot(): ThemePreferences {
 
   try {
     const savedTheme = window.localStorage.getItem(STORAGE_THEME);
-    if (savedTheme === "light" || savedTheme === "dark") {
+    if (savedTheme === "dark" || savedTheme === "light") {
       theme = savedTheme;
-      if (theme === "light") {
-        document.documentElement.setAttribute("data-theme", "light");
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
       } else {
         document.documentElement.removeAttribute("data-theme");
       }
@@ -57,7 +57,7 @@ function readSnapshot(): ThemePreferences {
   return cachedSnapshot;
 }
 
-const SERVER_SNAPSHOT: ThemePreferences = { theme: "dark", accent: "red" };
+const SERVER_SNAPSHOT: ThemePreferences = { theme: "light", accent: "red" };
 
 function getServerSnapshot(): ThemePreferences {
   return SERVER_SNAPSHOT;
@@ -71,8 +71,8 @@ function subscribe(cb: () => void) {
 }
 
 function applyPrefs(nextTheme: ThemeMode, nextAccent: AccentMode) {
-  if (nextTheme === "light") {
-    document.documentElement.setAttribute("data-theme", "light");
+  if (nextTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
   } else {
     document.documentElement.removeAttribute("data-theme");
   }
@@ -97,24 +97,18 @@ function applyPrefs(nextTheme: ThemeMode, nextAccent: AccentMode) {
 export function useTheme() {
   const prefs = useSyncExternalStore(subscribe, readSnapshot, getServerSnapshot);
 
-  const setTheme = useCallback(
-    (nextTheme: ThemeMode) => {
-      applyPrefs(nextTheme, readSnapshot().accent);
-    },
-    [],
-  );
+  const setTheme = useCallback((nextTheme: ThemeMode) => {
+    applyPrefs(nextTheme, readSnapshot().accent);
+  }, []);
 
   const toggleTheme = useCallback(() => {
     const cur = readSnapshot();
-    applyPrefs(cur.theme === "dark" ? "light" : "dark", cur.accent);
+    applyPrefs(cur.theme === "light" ? "dark" : "light", cur.accent);
   }, []);
 
-  const setAccent = useCallback(
-    (nextAccent: AccentMode) => {
-      applyPrefs(readSnapshot().theme, nextAccent);
-    },
-    [],
-  );
+  const setAccent = useCallback((nextAccent: AccentMode) => {
+    applyPrefs(readSnapshot().theme, nextAccent);
+  }, []);
 
   return {
     theme: prefs.theme,

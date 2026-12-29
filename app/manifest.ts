@@ -14,18 +14,12 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["business", "shopping", "productivity"],
     icons: [
       {
-        src: "/favicon.ico",
+        src: "/favicon.svg",
         sizes: "any",
-        type: "image/x-icon",
+        type: "image/svg+xml",
       },
       {
-        src: "/dojo-crane-mark.png",
-        sizes: "96x96",
-        type: "image/png",
-        purpose: "any",
-      },
-      {
-        src: "/dojo-sourcing-logo.png",
+        src: "/icon.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "any",

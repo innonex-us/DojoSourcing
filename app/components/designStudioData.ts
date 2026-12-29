@@ -1,7 +1,5 @@
 /**
- * Content for the Stage 01 "Design and Innovation" studio: the five design services shown
- * around the 3D hooded shell jacket (tech pack, BOM, 3D sampling, development, presentation).
- * Shared by the Journey UI and the Three.js jacket build (anchor keys must match).
+ * Design services and garment specifications shared by the Journey and 3D components.
  */
 
 export type DesignMode =
@@ -14,35 +12,47 @@ export type DesignMode =
 export const DESIGN_SERVICES: ReadonlyArray<{
   mode: DesignMode;
   label: string;
+  image: string;
+  alt: string;
   blurb: string;
 }> = [
   {
     mode: "techpack",
-    label: "Tech Pack",
+    label: "Tech packs",
+    image: "/images/journey/tech-packs.webp",
+    alt: "Garment tech packs with printed tees, a sweatshirt, swimwear, a dress, a bag and boots",
     blurb:
-      "Construction-ready flat sketch with every detail called out — hood, drawcords, zipper, pockets, cuffs and hem.",
+      "DOJO develops garment concepts from your brief, defining silhouettes, colorways, and functional details. We create CAD flats showing the front, back, and interior of each garment, along with detailed construction drawings for pockets, seams, closures, and other key features. Once the design is approved, we prepare a production-ready tech pack that includes measurement specifications, tolerances, a bill of materials and construction instructions to guide factory costing, sampling, fit reviews, and bulk production.",
   },
   {
     mode: "bom",
-    label: "Graphic",
+    label: "Graphics",
+    image: "/images/journey/graphics.webp",
+    alt: "Floral print development from pattern and color swatches to a wrap top and technical drawings",
     blurb:
-      "Develop placement prints, all-over repeat patterns, and garment graphics, along with branding artwork for labels, trims, and embellishments.",
+      "We design placement prints, all-over repeat patterns, and garment graphics, and develop brand artwork for labels, trims, and embellishments.",
   },
   {
     mode: "sampling",
-    label: "3D Sampling",
+    label: "3D",
+    image: "/images/journey/3d.webp",
+    alt: "3D samples of a two-piece outfit, jackets and hooded vests",
     blurb:
       "DOJO turns your CAD flats and garment specifications into realistic 3D samples that show silhouette, proportions, fabric drape, and construction details. View the garment from the front, back, and side, and compare colorways, fabric textures, print placements, and trims on the same design. We create presentation-ready renders for collection reviews, buyer meetings, and factory communication, helping you refine design details before physical sampling.",
   },
   {
     mode: "development",
     label: "Development",
+    image: "/images/journey/development.webp",
+    alt: "A sample maker sewing a pink puffer jacket alongside its fabric and trim selections",
     blurb:
       "DOJO takes your apparel design from concept to an approved pre-production sample. We source fabrics and trims to meet your performance, cost, and lead-time requirements, then work with factories to develop prototypes and fit samples. At each sample round, we review fit, measurements, garment construction, and workmanship, document corrections, and update the tech pack and bill of materials (BOM). The approved sample and final specifications give the factory a clear reference for bulk production.",
   },
   {
     mode: "presentation",
     label: "Presentation",
+    image: "/images/journey/presentation.webp",
+    alt: "Collection board of hoodies, tops, bodysuits and leggings in coordinated colorways",
     blurb:
       "DOJO creates line sheets, colorway boards, and buyer-ready decks that make it easy to review your collection and compare styles. We combine garment visuals with style numbers, fabric details, available colorways, and key design features. From a single product to a full seasonal range, we tailor each presentation to your brand and the needs of buyer meetings, range reviews, or sales appointments.",
   },
