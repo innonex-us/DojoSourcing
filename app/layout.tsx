@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
+import { connection } from "next/server";
 import { SITE, SITE_URL } from "./lib/site";
 import "./globals.css";
 
@@ -75,7 +76,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  await connection();
+
   return (
     <html lang="en" className={`${montserrat.variable} h-full antialiased`}>
       <head>

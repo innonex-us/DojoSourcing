@@ -12,8 +12,6 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   htmlLimitedBots,
   images: {
     qualities: [75, 90],
