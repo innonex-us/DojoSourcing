@@ -220,7 +220,11 @@ export function Journey({
         <div className="journey-rail-fill h-0.5 w-full origin-left scale-x-0 bg-brand" />
 
         <div className="my-4 flex flex-1 flex-col gap-5 md:gap-6 [@media(max-height:740px)]:my-2 [@media(max-height:740px)]:gap-3">
-          <div className="relative aspect-[7/2] flex-1 md:motion-safe:[@media(min-height:600px)]:aspect-auto">
+          <div
+            className={`relative flex-1 md:motion-safe:[@media(min-height:600px)]:aspect-auto ${
+              activeStage.id === "about-dojo" ? "aspect-[725/425]" : "aspect-[7/2]"
+            }`}
+          >
             {STAGES.map((stage, idx) => (
               <div
                 key={stage.id}
@@ -272,9 +276,9 @@ export function Journey({
             {STAGES.map((stage, idx) => (
               <div
                 key={stage.id}
-                className={`journey-copy col-start-1 row-start-1 grid gap-3 md:grid-cols-[39%_1fr] md:gap-6 lg:gap-10 ${idx === activeStep ? "" : "invisible"}`}
+                className={`journey-copy col-start-1 row-start-1 grid gap-3 md:grid-cols-[34%_1fr] md:gap-6 lg:grid-cols-[39%_1fr] lg:gap-10 ${idx === activeStep ? "" : "invisible"}`}
               >
-                <div>
+                <div className={stage.id === "about-dojo" ? "contents md:block" : undefined}>
                   <h2 className="pr-10 text-2xl font-bold uppercase leading-[1.05] tracking-tight text-brand md:pr-0 md:text-[clamp(1.5rem,2.6vw,2.5rem)] [@media(max-height:740px)]:md:text-2xl">
                     {stage.title}
                   </h2>
@@ -289,7 +293,7 @@ export function Journey({
                     />
                   )}
                   {stage.id === "about-dojo" && (
-                    <div className="mt-4 flex flex-wrap gap-3">
+                    <div className="order-last mt-4 flex flex-wrap gap-3">
                       <a
                         href="#estimator"
                         data-cursor="magnet"
@@ -307,7 +311,7 @@ export function Journey({
                     </div>
                   )}
                 </div>
-                <div className="text-sm/5 text-foreground md:pr-16 lg:pr-24 xl:text-base/6 [@media(max-height:740px)]:text-sm/5">
+                <div className="text-sm/5 text-foreground md:pr-28 xl:text-base/6 [@media(max-height:740px)]:text-sm/5">
                   {"lede" in stage && <p className="mb-1 font-bold">{stage.lede}</p>}
                   <p>{stage.id === "design-innovation" ? service.blurb : stage.body}</p>
                   {"sectionTitle" in stage && (
